@@ -1,0 +1,574 @@
+fileFormatVersion: 2
+guid: efc053be1e91c1b4292d8c86efb4c88c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1011176402245577563
+    second: PersonagemCibernetica_tex_0
+  - first:
+      213: 7458500535876624100
+    second: PersonagemCibernetica_tex_1
+  - first:
+      213: -6020229838325050238
+    second: PersonagemCibernetica_tex_2
+  - first:
+      213: 6221056664168336925
+    second: PersonagemCibernetica_tex_3
+  - first:
+      213: 6202917327481068238
+    second: PersonagemCibernetica_tex_4
+  - first:
+      213: 1473759480054724925
+    second: PersonagemCibernetica_tex_5
+  - first:
+      213: -4610283317210877340
+    second: PersonagemCibernetica_tex_6
+  - first:
+      213: -5833594062087380429
+    second: PersonagemCibernetica_tex_7
+  - first:
+      213: 1185921010801336040
+    second: PersonagemCibernetica_tex_8
+  - first:
+      213: 8622067563063552212
+    second: PersonagemCibernetica_tex_9
+  - first:
+      213: -1726171594672148865
+    second: PersonagemCibernetica_tex_10
+  - first:
+      213: 331666365440873162
+    second: PersonagemCibernetica_tex_11
+  - first:
+      213: -4009542108110597588
+    second: PersonagemCibernetica_tex_12
+  - first:
+      213: 6898703214532655100
+    second: PersonagemCibernetica_tex_13
+  - first:
+      213: 7636084633491753020
+    second: PersonagemCibernetica_tex_14
+  - first:
+      213: -4023573506613958964
+    second: PersonagemCibernetica_tex_15
+  - first:
+      213: 9120177254307644240
+    second: PersonagemCibernetica_tex_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PersonagemCibernetica_tex_0
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 330
+        width: 68
+        height: 177
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5bea15949b680e00800000000000000
+      internalID: 1011176402245577563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PersonagemCibernetica_tex_1
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 330
+        width: 68
+        height: 177
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ee9cf578bae18760800000000000000
+      internalID: 7458500535876624100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PersonagemCibernetica_tex_2
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 332
+        width: 58
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2849d6ccbd8d37ca0800000000000000
+      internalID: -6020229838325050238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PersonagemCibernetica_tex_3
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 332
+        width: 58
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1e84535312a55650800000000000000
+      internalID: 6221056664168336925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PersonagemCibernetica_tex_4
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 334
+        width: 89
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecadf93e170351650800000000000000
+      internalID: 6202917327481068238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PersonagemCibernetica_tex_5
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 372
+        width: 62
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d39b6055078d37410800000000000000
+      internalID: 1473759480054724925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PersonagemCibernetica_tex_6
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 372
+        width: 62
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4627cb3dfbbf400c0800000000000000
+      internalID: -4610283317210877340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PersonagemCibernetica_tex_7
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 192
+        width: 106
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3322475bb19ea0fa0800000000000000
+      internalID: -5833594062087380429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PersonagemCibernetica_tex_8
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 209
+        width: 44
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ee5c7440ec357010800000000000000
+      internalID: 1185921010801336040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PersonagemCibernetica_tex_9
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 209
+        width: 44
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d822d554ccb7a770800000000000000
+      internalID: 8622067563063552212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PersonagemCibernetica_tex_10
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 96
+        width: 316
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7e623e84186b08e0800000000000000
+      internalID: -1726171594672148865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PersonagemCibernetica_tex_11
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 96
+        width: 120
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac25c085dc05a9400800000000000000
+      internalID: 331666365440873162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PersonagemCibernetica_tex_12
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 24
+        width: 80
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c22d81632be3b58c0800000000000000
+      internalID: -4009542108110597588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PersonagemCibernetica_tex_13
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 34
+        width: 40
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf77011d50e1dbf50800000000000000
+      internalID: 6898703214532655100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PersonagemCibernetica_tex_14
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 34
+        width: 93
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3848163482d8f960800000000000000
+      internalID: 7636084633491753020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PersonagemCibernetica_tex_15
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 34
+        width: 93
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc62a9aa6356928c0800000000000000
+      internalID: -4023573506613958964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PersonagemCibernetica_tex_16
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 34
+        width: 40
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 053ca9b54e0619e70800000000000000
+      internalID: 9120177254307644240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PersonagemCibernetica_tex_0: 1011176402245577563
+      PersonagemCibernetica_tex_1: 7458500535876624100
+      PersonagemCibernetica_tex_10: -1726171594672148865
+      PersonagemCibernetica_tex_11: 331666365440873162
+      PersonagemCibernetica_tex_12: -4009542108110597588
+      PersonagemCibernetica_tex_13: 6898703214532655100
+      PersonagemCibernetica_tex_14: 7636084633491753020
+      PersonagemCibernetica_tex_15: -4023573506613958964
+      PersonagemCibernetica_tex_16: 9120177254307644240
+      PersonagemCibernetica_tex_2: -6020229838325050238
+      PersonagemCibernetica_tex_3: 6221056664168336925
+      PersonagemCibernetica_tex_4: 6202917327481068238
+      PersonagemCibernetica_tex_5: 1473759480054724925
+      PersonagemCibernetica_tex_6: -4610283317210877340
+      PersonagemCibernetica_tex_7: -5833594062087380429
+      PersonagemCibernetica_tex_8: 1185921010801336040
+      PersonagemCibernetica_tex_9: 8622067563063552212
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

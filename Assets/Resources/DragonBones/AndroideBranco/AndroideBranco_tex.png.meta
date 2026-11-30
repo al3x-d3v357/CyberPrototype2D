@@ -1,0 +1,522 @@
+fileFormatVersion: 2
+guid: 3d36ba9c44b5a724c8e4b25e769b099f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9133733762515789054
+    second: AndroideBranco_tex_0
+  - first:
+      213: 359640873386792924
+    second: AndroideBranco_tex_1
+  - first:
+      213: -8876707877765159051
+    second: AndroideBranco_tex_2
+  - first:
+      213: 5075017440062901816
+    second: AndroideBranco_tex_3
+  - first:
+      213: 8994285750455201151
+    second: AndroideBranco_tex_4
+  - first:
+      213: -6393533206831814339
+    second: AndroideBranco_tex_5
+  - first:
+      213: 6534424874393612288
+    second: AndroideBranco_tex_6
+  - first:
+      213: -2502284374180891314
+    second: AndroideBranco_tex_7
+  - first:
+      213: 6220908180434927047
+    second: AndroideBranco_tex_8
+  - first:
+      213: -5116937772761216215
+    second: AndroideBranco_tex_9
+  - first:
+      213: -670458613226760415
+    second: AndroideBranco_tex_10
+  - first:
+      213: 6468118473806781750
+    second: AndroideBranco_tex_11
+  - first:
+      213: 6323817102961998993
+    second: AndroideBranco_tex_12
+  - first:
+      213: 8593979496347420700
+    second: AndroideBranco_tex_13
+  - first:
+      213: 2527034854463435451
+    second: AndroideBranco_tex_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: AndroideBranco_tex_0
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 334
+        width: 68
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef4eeb3e67a81ce70800000000000000
+      internalID: 9133733762515789054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AndroideBranco_tex_1
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 334
+        width: 54
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd75ee80873bdf400800000000000000
+      internalID: 359640873386792924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AndroideBranco_tex_2
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 334
+        width: 68
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57765ea47399fc480800000000000000
+      internalID: -8876707877765159051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AndroideBranco_tex_3
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 334
+        width: 54
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83e8cdf19751e6640800000000000000
+      internalID: 5075017440062901816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AndroideBranco_tex_4
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 337
+        width: 84
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7d6d3c7c3f12dc70800000000000000
+      internalID: 8994285750455201151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AndroideBranco_tex_5
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 375
+        width: 50
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d39202b3c6b9547a0800000000000000
+      internalID: -6393533206831814339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AndroideBranco_tex_6
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 375
+        width: 50
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00035b96dc0feaa50800000000000000
+      internalID: 6534424874393612288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AndroideBranco_tex_7
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 198
+        width: 92
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e45ffed8e99164dd0800000000000000
+      internalID: -2502284374180891314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AndroideBranco_tex_8
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 212
+        width: 40
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cd3523c70b155650800000000000000
+      internalID: 6220908180434927047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AndroideBranco_tex_9
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 212
+        width: 40
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92b0ac4d43cfcf8b0800000000000000
+      internalID: -5116937772761216215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AndroideBranco_tex_10
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 262
+        width: 76
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 127940a817d02b6f0800000000000000
+      internalID: -670458613226760415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AndroideBranco_tex_11
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 272
+        width: 37
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63d156c7b7f53c950800000000000000
+      internalID: 6468118473806781750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AndroideBranco_tex_12
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 272
+        width: 88
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19cf69e6626b2c750800000000000000
+      internalID: 6323817102961998993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AndroideBranco_tex_13
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 272
+        width: 88
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1847cea1d2f34770800000000000000
+      internalID: 8593979496347420700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AndroideBranco_tex_14
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 136
+        width: 37
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb2f253bfc4d11320800000000000000
+      internalID: 2527034854463435451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      AndroideBranco_tex_0: 9133733762515789054
+      AndroideBranco_tex_1: 359640873386792924
+      AndroideBranco_tex_10: -670458613226760415
+      AndroideBranco_tex_11: 6468118473806781750
+      AndroideBranco_tex_12: 6323817102961998993
+      AndroideBranco_tex_13: 8593979496347420700
+      AndroideBranco_tex_14: 2527034854463435451
+      AndroideBranco_tex_2: -8876707877765159051
+      AndroideBranco_tex_3: 5075017440062901816
+      AndroideBranco_tex_4: 8994285750455201151
+      AndroideBranco_tex_5: -6393533206831814339
+      AndroideBranco_tex_6: 6534424874393612288
+      AndroideBranco_tex_7: -2502284374180891314
+      AndroideBranco_tex_8: 6220908180434927047
+      AndroideBranco_tex_9: -5116937772761216215
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

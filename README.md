@@ -1,0 +1,93 @@
+# CyberPrototype2D — Protótipo 2D Unity + DragonBones 5.5 + Controle Xbox
+
+**Versão Atual:** `v9`
+
+Protótipo 2D criado via **Unity CLI** (`6000.6.8f1`, template `com.unity.template.universal-2d`) integrando todas as animações DragonBones 5.5 (30 FPS) da **Personagem Cibernética Roxa** (Player) e do **Androide Branco** (Inimigo), com suporte completo ao controle de **Xbox**, blending analógico de `walk` ↔ `run`, cenário modular Sci-Fi e HUD de 4 camadas com damage trail.
+
+---
+
+## Histórico de Versões
+
+### v9 — 2026-11-30
+- Correção da detecção vertical de ataque em `AndroidEnemyAI.cs`: adicionada checagem `dy <= maxVerticalAttackRange` (`0.85`) tanto no disparo do ataque quanto na aplicação do dano, impedindo que inimigos no chão acertem o Player quando ele está em cima das plataformas.
+
+### v8 — 2026-11-30
+- Correção das colisões e refinamento visual do layout em `CyberPrototypeSceneBuilder.cs`:
+  - Substituição dos colisores individuais por tile por **colisores contínuos únicos** no chão (`GroundLayer`) e nas paredes (`WallColliderLeft` / `WallColliderRight`), além de `PhysicsMaterial2D` com atrito zero (`NoFriction`) para eliminar travamentos nas emendas.
+  - Remoção da colisão bloqueadora de `crate_tech` no meio da arena (props decorativos em `sortingOrder = 6`).
+  - Alinhamento simétrico na grade do laboratório: teto (`ceiling_left/mid/right`), paredes laterais alinhadas sem sobreposição, janelas de laboratório em linha (`y = 2.5`), pilares simétricos e plataformas one-way contínuas (`y = 1.5` e ponte central `y = 2.7`).
+
+### v7 — 2026-11-30
+- Correção do bug em `DragonBonesArmaturePlayer.cs` onde `Awake()` rodava antes da atribuição de `resourceFolder`, `characterName` e `pixelsPerUnit` ao usar `AddComponent` (o que criava cópias gigantes do Player no spawn). Movido para `Start()` e padrão `pixelsPerUnit = 360f`.
+- Desativado o spawn automático contínuo em `EnemySpawner.cs` (`autoSpawn = false`), mantendo apenas o Player e os 2 inimigos iniciais (esquerda e direita) na cena `MainPrototype.unity`.
+
+### v6 — 2026-11-30
+- Montagem do cenário completo com o Tileset Sci-Fi (`Assets/Resources/Tilesets/`):
+  - Camada de fundo (`BackgroundLayer`): painéis `bg_wall_panel`, janelas `bg_lab_window` e pilares `pillar_mid`.
+  - Terreno sólido (`GroundLayer`): `ground_top_*`, `ground_fill_a/b` e paredes laterais `wall_left`/`wall_right`.
+  - Plataformas elevadas atravessáveis (`PlatformsLayer` com `PlatformEffector2D` one-way): `plat_left/mid/right` e `bridge_grate`.
+  - Objetos de cenário (`PropsLayer`): `crate_tech` (cobertura), `terminal_holo` e `hazard_plasma`.
+- Integração da HUD Sci-Fi de 4 camadas (`Assets/Resources/UI/HUD/` + `SciFiHUDController.cs`):
+  - Canto superior esquerdo: `player_portrait`, barra de vida ciano (`player_hp_*` com damage trail branco) e barra de munição magenta (`player_ammo_*` ligada ao `CurrentAmmo` e `reload`).
+  - Canto superior direito: `boss_portrait` e barra carmesim (`boss_hp_*` preenchimento da direita para esquerda com damage trail) acompanhando o inimigo alvo mais próximo.
+
+### v5 — 2026-11-30
+- Colisão de morte nos inimigos (`AndroidEnemyAI.cs`): ao morrer, o `BoxCollider2D` é desativado e o `Rigidbody2D` passa a `Kinematic`, permitindo atravessar o corpo caído sem bloqueio.
+- Dano mútuo e morte do Player (`CyberPlayerController.cs` + `AndroidEnemyAI.cs`):
+  - Player possui `maxHp = 100`, recebe dano dos ataques do inimigo (`attack_punch` / `attack_kick`), reproduz `hit` e `death` ao zerar o HP (com respawn automático após 2,5s).
+  - Ataques do Player (`attack_shoot`, `attack_burst`, `attack_melee`) causam dano e `hit`/`death` nos inimigos.
+- Múltiplos inimigos de direções diferentes (`EnemySpawner.cs` + `CyberPrototypeSceneBuilder.cs`): 2 inimigos iniciais (esquerda e direita) e spawn contínuo alternado pelos dois lados da arena (até 4 simultâneos).
+
+### v4 — 2026-11-30
+- Mapeamento do botão **A** do Xbox (`buttonSouth`) para o ataque corpo a corpo (`attack_melee` / coronhada) em `CyberPlayerController.cs` (corrida continua controlada pela pressão do analógico esquerdo e `LB` / `Shift`).
+- Nova redução da escala dos personagens (`pixelsPerUnit = 360` em ambos os `DragonBonesArmaturePlayer`, ~1,35 unidades de altura) com `BoxCollider2D` ajustados para `(0.36, 1.35)` e câmera com `orthographicSize = 3.8`.
+- Remoção completa do arquivo `PrototypeHUD.cs` do projeto e reconstrução da cena `MainPrototype.unity` sem erros.
+
+### v3 — 2026-11-30
+- Nova redução da malha dos personagens (`pixelsPerUnit = 260` em ambos os `DragonBonesArmaturePlayer`, ~1,85 unidades de altura) com `BoxCollider2D` ajustados para `(0.48, 1.85)` e `attackRange = 1.05`.
+- Alinhamento exato do disparo: adicionado `GetBoneTransform("muzzle_flash")` em `DragonBonesArmaturePlayer.cs` para o projétil nascer diretamente na posição mundial do osso `muzzle_flash` do rifle.
+- Remoção do objeto `PrototypeHUD` da cena `MainPrototype.unity`.
+
+### v2 — 2026-11-30
+- Redução da escala/malha de ambos os personagens ajustando `pixelsPerUnit` para `185` no `DragonBonesArmaturePlayer` (~2,6 unidades de altura na cena).
+- Adição e ajuste de colisões:
+  - `BoxCollider2D` ajustados para `(0.65, 2.5)` em `Player_PersonagemCibernetica` e `Enemy_AndroideBranco`.
+  - Barreiras laterais (`WallLeft` e `WallRight` com `BoxCollider2D`) para impedir que os personagens saiam da arena.
+  - Detecção de chão por `Physics2D.RaycastAll` e colisão de ataque corpo a corpo (`PerformMeleeHit` com `Physics2D.OverlapCircleAll`), além de ajuste de `muzzleLocalOffset` e `attackRange` para a nova escala.
+- Cena `MainPrototype.unity` reconstruída e validada sem erros no `Editor.log`.
+
+### v1 — 2026-11-30
+- Criação do projeto `CyberPrototype2D` em `D:\Projetos\Unity\CyberPrototype2D` via `unity projects create` com `com.unity.pipeline` (`1.0.1`).
+- Importação dos pacotes DragonBones (`_ske.json`, `_tex.json`, `_tex.png`) para `Assets/Resources/DragonBones/`:
+  - **Player (`PersonagemCibernetica`):** 10 animações (`idle`, `walk`, `run`, `jump`, `attack_shoot`, `attack_burst`, `attack_melee`, `reload`, `hit`, `death`).
+  - **Enemy (`AndroideBranco`):** 8 animações (`idle`, `walk`, `run`, `jump`, `attack_punch`, `attack_kick`, `hit`, `death`).
+- Implementação do runtime DragonBones 5.5 sem dependências externas (`SimpleJson.cs`, `DragonBonesArmaturePlayer.cs`) com suporte a Z-order, `displayFrame` (`muzzle_flash`) e blending contínuo entre `walk` e `run` via `PlayBlended`.
+- Implementação do controle de Xbox + Teclado (`CyberPlayerController.cs`), projétil de plasma (`PlasmaProjectile.cs`), IA do inimigo (`AndroidEnemyAI.cs`) e HUD (`PrototypeHUD.cs`).
+- Construção da cena `Assets/Scenes/MainPrototype.unity` via `CyberPrototypeSceneBuilder.BuildScene()`:
+  - Fundo roxo (`PurpleBackground`).
+  - Chão branco com `BoxCollider2D` (`WhiteGround`).
+  - Player e Inimigo posicionados e validados em Play Mode sem erros de compilação ou execução.
+
+---
+
+## Controles (Xbox & Teclado)
+
+| Ação | Controle Xbox | Teclado |
+|---|---|---|
+| Andar / Correr (blending por pressão) | Analógico Esquerdo (ou D-Pad) | `A` / `D` ou Setas |
+| Correr (forçar corrida) | `A` | `Shift` |
+| Disparar projétil (`attack_shoot`) | `B` | `J` |
+| Recarregar (`reload`) | `X` | `R` |
+| Pular (`jump`) | `Y` | `Espaço` / `W` |
+| Rajada 3 tiros (`attack_burst`) | `RB` | `K` |
+| Coronhada (`attack_melee`) | `LB` | `L` |
+
+---
+
+## Estrutura Principal
+
+- `D:\Projetos\Unity\CyberPrototype2D\Assets\Resources\DragonBones\` — Arquivos `_ske.json`, `_tex.json` e `_tex.png` de ambos os personagens.
+- `D:\Projetos\Unity\CyberPrototype2D\Assets\Scripts\DragonBones\` — `SimpleJson.cs` e `DragonBonesArmaturePlayer.cs`.
+- `D:\Projetos\Unity\CyberPrototype2D\Assets\Scripts\Gameplay\` — `CyberPlayerController.cs`, `AndroidEnemyAI.cs`, `PlasmaProjectile.cs`, `PrototypeHUD.cs`.
+- `D:\Projetos\Unity\CyberPrototype2D\Assets\Scripts\Editor\CyberPrototypeSceneBuilder.cs` — Construtor automático da cena.
+- `D:\Projetos\Unity\CyberPrototype2D\Assets\Scenes\MainPrototype.unity` — Cena principal pronta para Play Mode.

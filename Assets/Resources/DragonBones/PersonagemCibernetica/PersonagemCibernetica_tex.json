@@ -1,0 +1,127 @@
+{
+  "width": 512,
+  "height": 512,
+  "imagePath": "PersonagemCibernetica_tex.png",
+  "name": "PersonagemCibernetica",
+  "SubTexture": [
+    {
+      "name": "upper_arm_l",
+      "x": 375,
+      "y": 4,
+      "width": 64,
+      "height": 137
+    },
+    {
+      "name": "forearm_l",
+      "x": 116,
+      "y": 187,
+      "width": 46,
+      "height": 117
+    },
+    {
+      "name": "hand_l",
+      "x": 90,
+      "y": 421,
+      "width": 42,
+      "height": 58
+    },
+    {
+      "name": "thigh_l",
+      "x": 4,
+      "y": 4,
+      "width": 70,
+      "height": 179
+    },
+    {
+      "name": "shin_l",
+      "x": 152,
+      "y": 4,
+      "width": 60,
+      "height": 177
+    },
+    {
+      "name": "foot_l",
+      "x": 136,
+      "y": 421,
+      "width": 95,
+      "height": 58
+    },
+    {
+      "name": "pelvis",
+      "x": 4,
+      "y": 421,
+      "width": 82,
+      "height": 68
+    },
+    {
+      "name": "torso",
+      "x": 280,
+      "y": 4,
+      "width": 91,
+      "height": 175
+    },
+    {
+      "name": "head",
+      "x": 4,
+      "y": 187,
+      "width": 108,
+      "height": 134
+    },
+    {
+      "name": "thigh_r",
+      "x": 78,
+      "y": 4,
+      "width": 70,
+      "height": 179
+    },
+    {
+      "name": "shin_r",
+      "x": 216,
+      "y": 4,
+      "width": 60,
+      "height": 177
+    },
+    {
+      "name": "foot_r",
+      "x": 235,
+      "y": 421,
+      "width": 95,
+      "height": 58
+    },
+    {
+      "name": "rifle",
+      "x": 4,
+      "y": 325,
+      "width": 318,
+      "height": 92
+    },
+    {
+      "name": "muzzle_flash",
+      "x": 326,
+      "y": 325,
+      "width": 122,
+      "height": 92
+    },
+    {
+      "name": "upper_arm_r",
+      "x": 443,
+      "y": 4,
+      "width": 64,
+      "height": 137
+    },
+    {
+      "name": "forearm_r",
+      "x": 166,
+      "y": 187,
+      "width": 46,
+      "height": 117
+    },
+    {
+      "name": "hand_r",
+      "x": 334,
+      "y": 421,
+      "width": 42,
+      "height": 58
+    }
+  ]
+}

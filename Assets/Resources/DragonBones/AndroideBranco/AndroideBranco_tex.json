@@ -1,0 +1,113 @@
+{
+  "width": 512,
+  "height": 512,
+  "imagePath": "AndroideBranco_tex.png",
+  "name": "AndroideBranco",
+  "SubTexture": [
+    {
+      "name": "upper_arm_l",
+      "x": 362,
+      "y": 4,
+      "width": 52,
+      "height": 134
+    },
+    {
+      "name": "forearm_l",
+      "x": 102,
+      "y": 183,
+      "width": 42,
+      "height": 118
+    },
+    {
+      "name": "hand_l",
+      "x": 276,
+      "y": 183,
+      "width": 39,
+      "height": 58
+    },
+    {
+      "name": "thigh_l",
+      "x": 4,
+      "y": 4,
+      "width": 70,
+      "height": 175
+    },
+    {
+      "name": "shin_l",
+      "x": 78,
+      "y": 4,
+      "width": 56,
+      "height": 175
+    },
+    {
+      "name": "foot_l",
+      "x": 319,
+      "y": 183,
+      "width": 90,
+      "height": 58
+    },
+    {
+      "name": "pelvis",
+      "x": 194,
+      "y": 183,
+      "width": 78,
+      "height": 68
+    },
+    {
+      "name": "torso",
+      "x": 272,
+      "y": 4,
+      "width": 86,
+      "height": 172
+    },
+    {
+      "name": "head",
+      "x": 4,
+      "y": 183,
+      "width": 94,
+      "height": 132
+    },
+    {
+      "name": "thigh_r",
+      "x": 138,
+      "y": 4,
+      "width": 70,
+      "height": 175
+    },
+    {
+      "name": "shin_r",
+      "x": 212,
+      "y": 4,
+      "width": 56,
+      "height": 175
+    },
+    {
+      "name": "foot_r",
+      "x": 413,
+      "y": 183,
+      "width": 90,
+      "height": 58
+    },
+    {
+      "name": "upper_arm_r",
+      "x": 418,
+      "y": 4,
+      "width": 52,
+      "height": 134
+    },
+    {
+      "name": "forearm_r",
+      "x": 148,
+      "y": 183,
+      "width": 42,
+      "height": 118
+    },
+    {
+      "name": "hand_r",
+      "x": 4,
+      "y": 319,
+      "width": 39,
+      "height": 58
+    }
+  ]
+}
