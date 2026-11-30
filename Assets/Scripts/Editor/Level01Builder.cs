@@ -238,7 +238,8 @@ namespace CyberPrototype.Editor
             bossCtrl.bossHudPanel = hud.BossHudPanel;
             bossCtrl.cameraFollow = camFollow;
 
-            // 6. Save Level_01_Lab.unity & set Build Settings
+            // 6. Save Tile assets & Level_01_Lab.unity & set Build Settings
+            AssetDatabase.SaveAssets();
             string scenesDir = "Assets/Scenes";
             if (!Directory.Exists(scenesDir)) Directory.CreateDirectory(scenesDir);
             string scenePath = "Assets/Scenes/Level_01_Lab.unity";
@@ -295,9 +296,22 @@ namespace CyberPrototype.Editor
                 if (sprite != null)
                 {
                     _sprites[name] = sprite;
-                    var tile = ScriptableObject.CreateInstance<Tile>();
-                    tile.sprite = sprite;
-                    tile.colliderType = Tile.ColliderType.Sprite;
+                    if (!Directory.Exists("Assets/Tiles")) Directory.CreateDirectory("Assets/Tiles");
+                    string tilePath = $"Assets/Tiles/{name}.asset";
+                    var tile = AssetDatabase.LoadAssetAtPath<Tile>(tilePath);
+                    if (tile == null)
+                    {
+                        tile = ScriptableObject.CreateInstance<Tile>();
+                        tile.sprite = sprite;
+                        tile.colliderType = Tile.ColliderType.Sprite;
+                        AssetDatabase.CreateAsset(tile, tilePath);
+                    }
+                    else
+                    {
+                        tile.sprite = sprite;
+                        tile.colliderType = Tile.ColliderType.Sprite;
+                        EditorUtility.SetDirty(tile);
+                    }
                     _tiles[name] = tile;
                 }
             }
