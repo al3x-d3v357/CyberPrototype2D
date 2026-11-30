@@ -15,10 +15,12 @@ namespace CyberPrototype.Gameplay
         public float chaseRange = 18f;
         public float attackCooldown = 1.4f;
         public int attackDamage = 15;
+        public bool autoRespawn = false;
 
         public int CurrentHp { get; private set; }
         public bool IsDead { get; private set; }
         public string CurrentAnim => _player != null ? _player.CurrentAnimation : "";
+        public event System.Action OnDeath;
 
         private DragonBonesArmaturePlayer _player;
         private CyberPlayerController _playerController;
@@ -57,10 +59,10 @@ namespace CyberPrototype.Gameplay
         {
             if (IsDead)
             {
-                _respawnTimer += Time.deltaTime;
-                if (_respawnTimer >= 3.5f)
+                if (autoRespawn)
                 {
-                    Respawn();
+                    _respawnTimer += Time.deltaTime;
+                    if (_respawnTimer >= 3.5f) Respawn();
                 }
                 return;
             }
@@ -133,6 +135,7 @@ namespace CyberPrototype.Gameplay
                 _rb.bodyType = RigidbodyType2D.Kinematic;
                 _rb.linearVelocity = Vector2.zero;
                 _player.Play("death", true);
+                OnDeath?.Invoke();
             }
             else
             {

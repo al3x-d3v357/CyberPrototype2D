@@ -1,12 +1,19 @@
 # CyberPrototype2D — Protótipo 2D Unity + DragonBones 5.5 + Controle Xbox
 
-**Versão Atual:** `v9`
+**Versão Atual:** `v10`
 
 Protótipo 2D criado via **Unity CLI** (`6000.6.8f1`, template `com.unity.template.universal-2d`) integrando todas as animações DragonBones 5.5 (30 FPS) da **Personagem Cibernética Roxa** (Player) e do **Androide Branco** (Inimigo), com suporte completo ao controle de **Xbox**, blending analógico de `walk` ↔ `run`, cenário modular Sci-Fi e HUD de 4 camadas com damage trail.
 
 ---
 
 ## Histórico de Versões
+
+### v10 — 2026-11-30
+- Implementação completa da **Fase 1 ("Setor 01 — Laboratório de Contenção")** em `Assets/Scenes/Level_01_Lab.unity` (grade `68×10` construída via `Level01Builder.cs`):
+  - **5 Tilemaps em `Grid` (`1,1,0`):** `TM_BG_Wall`, `TM_BG_Props`, `TM_Ground_Solid` (`CompositeCollider2D`), `TM_Platforms_1Way` (`PlatformEffector2D` one-way, `surfaceArc = 170`) e `TM_Hazards` (`HazardDamage.cs`).
+  - **Rampas 45° lisas:** Custom Physics Shape triangular configurado em `slope_up_45` e `slope_down_45`.
+  - **4 Zonas jogáveis:** Câmara de Despertar (00–15), Corredor de Tiroteio com fosso de plasma e passarela (16–31), Setor Vertical com rampas e `CheckpointTerminal` desativando a barreira (32–47) e Arena do Chefe com `BossArenaController.cs` travando a câmera (`CameraFollow2D.cs`), ativando o HUD do Boss e enfrentando o `Boss_AndroideElite` (`1.2x`, `300 HP`).
+  - **Métricas:** Câmera `orthographicSize = 5.0`, personagens em `240 PPU` (~2 unidades), `walk/run = 4.5 / 7.5 u/s`, `jumpForce = 12.8`.
 
 ### v9 — 2026-11-30
 - Correção da detecção vertical de ataque em `AndroidEnemyAI.cs`: adicionada checagem `dy <= maxVerticalAttackRange` (`0.85`) tanto no disparo do ataque quanto na aplicação do dano, impedindo que inimigos no chão acertem o Player quando ele está em cima das plataformas.

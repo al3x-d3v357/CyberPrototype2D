@@ -1,0 +1,332 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 820" width="1120" height="820">
+
+  <defs>
+    
+    <linearGradient id="hudMetal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#536382" />
+      <stop offset="45%" stop-color="#2D364B" />
+      <stop offset="100%" stop-color="#171C29" />
+    </linearGradient>
+
+    <linearGradient id="hudRecess" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0C101A" />
+      <stop offset="100%" stop-color="#192030" />
+    </linearGradient>
+
+    
+    <linearGradient id="enemyCeramic" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="55%" stop-color="#D7E1EE" />
+      <stop offset="100%" stop-color="#94A4BA" />
+    </linearGradient>
+
+    
+    <linearGradient id="playerHpGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00B8D4" />
+      <stop offset="65%" stop-color="#2AF5FF" />
+      <stop offset="100%" stop-color="#9EFFFF" />
+    </linearGradient>
+
+    <linearGradient id="playerAmmoGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9A1FFF" />
+      <stop offset="60%" stop-color="#FF47D1" />
+      <stop offset="100%" stop-color="#FFB8F0" />
+    </linearGradient>
+
+    <linearGradient id="enemyHpGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B00D32" />
+      <stop offset="65%" stop-color="#FF2E55" />
+      <stop offset="100%" stop-color="#FF8A9E" />
+    </linearGradient>
+
+    <linearGradient id="damageTrailGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FFD1DC" />
+    </linearGradient>
+
+    
+    <linearGradient id="glassSheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34" />
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.18" />
+    </linearGradient>
+
+    
+    <linearGradient id="heroPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9A66E6" />
+      <stop offset="60%" stop-color="#562B99" />
+      <stop offset="100%" stop-color="#251047" />
+    </linearGradient>
+
+    <radialGradient id="pinkGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="50%" stop-color="#FF6BE0" />
+      <stop offset="100%" stop-color="#B800FF" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  
+  <rect id="bg_preview" x="0" y="0" width="1120" height="820" fill="#101521" />
+
+  
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#6F82A6" letter-spacing="1">
+    <text x="40" y="34">PLAYER HUD — RETRATO (112x112) E BARRA DE VIDA (360x44)</text>
+    <text x="40" y="330">PLAYER HUD — ENERGIA / MUNIÇÃO DO RIFLE (280x24)</text>
+    <text x="40" y="510">INIMIGO — BARRA FLUTUANTE SOBRE A CABEÇA (140x22)</text>
+    <text x="580" y="34">INIMIGO ELITE / CHEFE — RETRATO (100x100) E BARRA (360x44)</text>
+  </g>
+
+  
+  
+  
+
+  <g id="player_portrait" transform="translate(40, 52)">
+    <rect x="0" y="0" width="112" height="112" fill-opacity="0" />
+    
+    <polygon points="16,4 108,4 108,96 96,108 4,108 4,16" fill="url(#hudRecess)" stroke="#0A0D14" stroke-width="3" />
+    
+    <line x1="8" y1="36" x2="104" y2="36" stroke="#222C42" stroke-width="1" />
+    <line x1="8" y1="68" x2="104" y2="68" stroke="#222C42" stroke-width="1" />
+    <circle cx="56" cy="56" r="40" fill="#9A1FFF" opacity="0.14" />
+
+    
+    <g transform="translate(56, 66) scale(0.72)">
+      
+      <path d="M-38,52 L-24,18 L24,18 L40,52 Z" fill="url(#heroPurple)" stroke="#120721" stroke-width="3.5" />
+      <polygon points="8,28 18,40 8,52 -2,40" fill="#FF5AD9" stroke="#FFFFFF" stroke-width="1.6" />
+      <rect x="-14" y="-4" width="28" height="26" rx="4" fill="#1D0E33" stroke="#120721" stroke-width="3" />
+      
+      <path d="M-4,-74 C28,-74 44,-52 44,-22 L42,2 C38,16 24,22 6,22 C-20,22 -42,8 -44,-20 C-46,-54 -28,-74 -4,-74 Z" fill="url(#heroPurple)" stroke="#120721" stroke-width="3.8" />
+      
+      <path d="M12,-40 L43,-36 L42,-10 L14,-6 C4,-14 4,-30 12,-40 Z" fill="#120724" />
+      <polygon points="18,-30 38,-28 36,-18 16,-19" fill="#FF33CC" opacity="0.5" />
+      <polygon points="20,-27 36,-26 34,-21 19,-22" fill="#FFFFFF" />
+      
+      <polygon points="32,-56 38,-47 32,-38 26,-47" fill="#FF5AD9" stroke="#FFFFFF" stroke-width="1.2" />
+      <path d="M-14,-22 L-48,-62 L-38,-10 L-20,-2 Z" fill="url(#heroPurple)" stroke="#120721" stroke-width="3" />
+      <circle cx="-16" cy="-20" r="8" fill="url(#pinkGlow)" />
+    </g>
+
+    
+    <polygon points="16,4 108,4 108,96 96,108 4,108 4,16" fill="none" stroke="url(#hudMetal)" stroke-width="6" stroke-linejoin="miter" />
+    <polyline points="4,32 4,16 16,4 40,4" fill="none" stroke="#2AF5FF" stroke-width="3" />
+    <polyline points="108,80 108,96 96,108 72,108" fill="none" stroke="#FF47D1" stroke-width="3" />
+  </g>
+
+  
+  
+  
+
+  
+  <g id="player_hp_bg" transform="translate(172, 52)">
+    <rect x="0" y="0" width="360" height="44" fill-opacity="0" />
+    <polygon points="14,4 356,4 344,40 4,40" fill="url(#hudRecess)" />
+    
+    <g stroke="#222B40" stroke-width="2">
+      <line x1="76" y1="8" x2="68" y2="36" />
+      <line x1="146" y1="8" x2="138" y2="36" />
+      <line x1="216" y1="8" x2="208" y2="36" />
+      <line x1="286" y1="8" x2="278" y2="36" />
+    </g>
+  </g>
+
+  
+  <g id="player_hp_damage" transform="translate(172, 108)">
+    <rect x="0" y="0" width="360" height="44" fill-opacity="0" />
+    <polygon points="16,8 350,8 340,36 10,36" fill="url(#damageTrailGrad)" />
+  </g>
+
+  
+  <g id="player_hp_fill" transform="translate(172, 164)">
+    <rect x="0" y="0" width="360" height="44" fill-opacity="0" />
+    <polygon points="16,8 350,8 340,36 10,36" fill="url(#playerHpGrad)" />
+    
+    <polygon points="16,8 350,8 346,18 13,18" fill="#FFFFFF" opacity="0.28" />
+    
+    <polygon points="11,33 341,33 340,36 10,36" fill="#006A80" opacity="0.5" />
+  </g>
+
+  
+  <g id="player_hp_frame" transform="translate(172, 220)">
+    <rect x="0" y="0" width="360" height="44" fill-opacity="0" />
+    
+    <polygon points="16,8 350,8 340,36 10,36" fill="url(#glassSheen)" />
+    <g stroke="#0C101A" stroke-width="2.5" opacity="0.65">
+      <line x1="82" y1="7" x2="74" y2="37" />
+      <line x1="150" y1="7" x2="142" y2="37" />
+      <line x1="218" y1="7" x2="210" y2="37" />
+      <line x1="286" y1="7" x2="278" y2="37" />
+    </g>
+    
+    <polygon points="14,4 356,4 344,40 4,40" fill="none" stroke="#0A0D14" stroke-width="7" stroke-linejoin="miter" />
+    <polygon points="14,4 356,4 344,40 4,40" fill="none" stroke="url(#hudMetal)" stroke-width="4" stroke-linejoin="miter" />
+    
+    <polyline points="4,40 14,4 44,4" fill="none" stroke="#2AF5FF" stroke-width="2.5" />
+    <polyline points="322,40 344,40 352,16" fill="none" stroke="#85A1CC" stroke-width="2" />
+  </g>
+
+  
+  
+  
+
+  <g id="player_ammo_bg" transform="translate(40, 348)">
+    <rect x="0" y="0" width="280" height="24" fill-opacity="0" />
+    <polygon points="10,3 276,3 268,21 4,21" fill="url(#hudRecess)" />
+  </g>
+
+  <g id="player_ammo_fill" transform="translate(40, 384)">
+    <rect x="0" y="0" width="280" height="24" fill-opacity="0" />
+    <polygon points="12,6 271,6 265,18 8,18" fill="url(#playerAmmoGrad)" />
+    <polygon points="12,6 271,6 269,11 10,11" fill="#FFFFFF" opacity="0.32" />
+  </g>
+
+  <g id="player_ammo_frame" transform="translate(40, 420)">
+    <rect x="0" y="0" width="280" height="24" fill-opacity="0" />
+    
+    <g stroke="#0C101A" stroke-width="2" opacity="0.75">
+      <line x1="48" y1="5" x2="43" y2="19" />
+      <line x1="86" y1="5" x2="81" y2="19" />
+      <line x1="124" y1="5" x2="119" y2="19" />
+      <line x1="162" y1="5" x2="157" y2="19" />
+      <line x1="200" y1="5" x2="195" y2="19" />
+      <line x1="238" y1="5" x2="233" y2="19" />
+    </g>
+    <polygon points="10,3 276,3 268,21 4,21" fill="none" stroke="#0A0D14" stroke-width="5" />
+    <polygon points="10,3 276,3 268,21 4,21" fill="none" stroke="url(#hudMetal)" stroke-width="2.6" />
+    <polyline points="4,21 10,3 34,3" fill="none" stroke="#FF47D1" stroke-width="2" />
+  </g>
+
+  
+  
+  
+
+  <g id="enemy_hp_bg" transform="translate(40, 528)">
+    <rect x="0" y="0" width="140" height="22" fill-opacity="0" />
+    <polygon points="8,3 136,3 132,19 4,19" fill="#12161F" />
+  </g>
+
+  <g id="enemy_hp_damage" transform="translate(40, 560)">
+    <rect x="0" y="0" width="140" height="22" fill-opacity="0" />
+    <polygon points="10,6 133,6 130,16 7,16" fill="#FFFFFF" />
+  </g>
+
+  <g id="enemy_hp_fill" transform="translate(40, 592)">
+    <rect x="0" y="0" width="140" height="22" fill-opacity="0" />
+    <polygon points="10,6 133,6 130,16 7,16" fill="url(#enemyHpGrad)" />
+    <polygon points="10,6 133,6 132,10 9,10" fill="#FFFFFF" opacity="0.28" />
+  </g>
+
+  <g id="enemy_hp_frame" transform="translate(40, 624)">
+    <rect x="0" y="0" width="140" height="22" fill-opacity="0" />
+    <polygon points="8,3 136,3 132,19 4,19" fill="none" stroke="#0C0F16" stroke-width="5" />
+    <polygon points="8,3 136,3 132,19 4,19" fill="none" stroke="url(#enemyCeramic)" stroke-width="2.4" />
+    <line x1="70" y1="5" x2="68" y2="17" stroke="#0C0F16" stroke-width="1.8" opacity="0.6" />
+  </g>
+
+  
+  
+  
+
+  
+  <g id="boss_portrait" transform="translate(960, 52)">
+    <rect x="0" y="0" width="100" height="100" fill-opacity="0" />
+    <polygon points="4,4 86,4 96,14 96,96 14,96 4,86" fill="#141822" stroke="#0A0D14" stroke-width="3" />
+    <circle cx="50" cy="50" r="36" fill="#FF2E55" opacity="0.14" />
+
+    
+    <g transform="translate(50, 60) scale(-0.66, 0.66)">
+      <path d="M-36,48 L-22,16 L22,16 L38,48 Z" fill="url(#enemyCeramic)" stroke="#181C24" stroke-width="3.5" />
+      <rect x="-13" y="-6" width="26" height="26" rx="4" fill="#2A313D" stroke="#181C24" stroke-width="3" />
+      
+      <path d="M-2,-72 C26,-72 42,-52 42,-20 C42,4 32,20 12,22 C-16,24 -38,8 -40,-20 C-42,-52 -24,-72 -2,-72 Z" fill="url(#enemyCeramic)" stroke="#181C24" stroke-width="3.8" />
+      <path d="M12,-68 C20,-44 20,-10 12,22" fill="none" stroke="#8C9BB0" stroke-width="2" />
+      
+      <ellipse cx="-10" cy="-18" rx="10" ry="15" fill="url(#enemyCeramic)" stroke="#181C24" stroke-width="3" />
+      <ellipse cx="-11" cy="-18" rx="5" ry="9" fill="#252B36" />
+      <ellipse cx="18" cy="-48" rx="12" ry="6" transform="rotate(24 18 -48)" fill="#FFFFFF" opacity="0.9" />
+    </g>
+
+    
+    <polygon points="4,4 86,4 96,14 96,96 14,96 4,86" fill="none" stroke="url(#enemyCeramic)" stroke-width="5" />
+    <polyline points="62,4 86,4 96,14 96,38" fill="none" stroke="#FF2E55" stroke-width="3" />
+    <polyline points="4,62 4,86 14,96 38,96" fill="none" stroke="#4D576B" stroke-width="2.5" />
+  </g>
+
+  
+  <g id="boss_hp_bg" transform="translate(580, 52)">
+    <rect x="0" y="0" width="360" height="44" fill-opacity="0" />
+    <polygon points="4,4 346,4 356,40 16,40" fill="#12161F" />
+  </g>
+
+  <g id="boss_hp_damage" transform="translate(580, 108)">
+    <rect x="0" y="0" width="360" height="44" fill-opacity="0" />
+    <polygon points="10,8 344,8 350,36 20,36" fill="url(#damageTrailGrad)" />
+  </g>
+
+  <g id="boss_hp_fill" transform="translate(580, 164)">
+    <rect x="0" y="0" width="360" height="44" fill-opacity="0" />
+    <polygon points="10,8 344,8 350,36 20,36" fill="url(#enemyHpGrad)" />
+    <polygon points="10,8 344,8 346,18 14,18" fill="#FFFFFF" opacity="0.28" />
+  </g>
+
+  <g id="boss_hp_frame" transform="translate(580, 220)">
+    <rect x="0" y="0" width="360" height="44" fill-opacity="0" />
+    <polygon points="10,8 344,8 350,36 20,36" fill="url(#glassSheen)" />
+    <g stroke="#0C101A" stroke-width="2.5" opacity="0.6">
+      <line x1="78" y1="7" x2="86" y2="37" />
+      <line x1="146" y1="7" x2="154" y2="37" />
+      <line x1="214" y1="7" x2="222" y2="37" />
+      <line x1="282" y1="7" x2="290" y2="37" />
+    </g>
+    <polygon points="4,4 346,4 356,40 16,40" fill="none" stroke="#0A0D14" stroke-width="7" />
+    <polygon points="4,4 346,4 356,40 16,40" fill="none" stroke="url(#enemyCeramic)" stroke-width="3.8" />
+    <polyline points="316,4 346,4 356,40" fill="none" stroke="#FF2E55" stroke-width="2.8" />
+  </g>
+
+  
+  
+  
+  <g id="preview_montado" opacity="0.95">
+    <text x="580" y="330" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#6F82A6" letter-spacing="1">PREVIEW DE MONTAGEM IN-GAME</text>
+
+    
+    <g transform="translate(580, 355) scale(0.85)">
+      <use href="#player_portrait" x="-40" y="-52" />
+      <use href="#player_hp_bg" x="-52" y="-44" />
+      <g clip-path="inset(0 15% 0 0)">
+        <use href="#player_hp_damage" x="-52" y="-100" />
+      </g>
+      <g clip-path="inset(0 28% 0 0)">
+        <use href="#player_hp_fill" x="-52" y="-156" />
+      </g>
+      <use href="#player_hp_frame" x="-52" y="-212" />
+
+      <use href="#player_ammo_bg" x="80" y="-284" />
+      <g clip-path="inset(0 18% 0 0)">
+        <use href="#player_ammo_fill" x="80" y="-320" />
+      </g>
+      <use href="#player_ammo_frame" x="80" y="-356" />
+    </g>
+
+    
+    <g transform="translate(580, 490) scale(0.85)">
+      <use href="#boss_hp_bg" x="-580" y="-44" />
+      <g clip-path="inset(0 0 0 28%)">
+        <use href="#boss_hp_damage" x="-580" y="-100" />
+      </g>
+      <g clip-path="inset(0 0 0 40%)">
+        <use href="#boss_hp_fill" x="-580" y="-156" />
+      </g>
+      <use href="#boss_hp_frame" x="-580" y="-212" />
+      <use href="#boss_portrait" x="-592" y="-52" />
+    </g>
+
+    
+    <g transform="translate(580, 620)">
+      <use href="#enemy_hp_bg" x="-40" y="-528" />
+      <use href="#enemy_hp_damage" x="-40" y="-560" />
+      <use href="#enemy_hp_fill" x="-40" y="-592" />
+      <use href="#enemy_hp_frame" x="-40" y="-624" />
+    </g>
+  </g>
+</svg>

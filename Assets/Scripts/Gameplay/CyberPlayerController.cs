@@ -10,18 +10,18 @@ namespace CyberPrototype.Gameplay
     public class CyberPlayerController : MonoBehaviour
     {
         [Header("Movement & Analog Blending")]
-        public float walkSpeed = 3.6f;
-        public float runSpeed = 7.2f;
-        public float jumpForce = 10.5f;
+        public float walkSpeed = 4.5f;
+        public float runSpeed = 7.5f;
+        public float jumpForce = 12.8f;
         public float deadzone = 0.12f;
         public float runBlendThreshold = 0.65f;
 
         [Header("Combat & Health")]
         public int maxHp = 100;
         public int maxAmmo = 20;
-        public Vector2 muzzleFallbackOffset = new Vector2(0.62f, 0.85f);
-        public float meleeRange = 0.95f;
-        public int meleeDamage = 30;
+        public Vector2 muzzleFallbackOffset = new Vector2(0.95f, 1.3f);
+        public float meleeRange = 1.4f;
+        public int meleeDamage = 35;
 
         public int CurrentHp { get; private set; }
         public int CurrentAmmo { get; private set; }
@@ -87,6 +87,11 @@ namespace CyberPrototype.Gameplay
             {
                 _player.Play("hit", true);
             }
+        }
+
+        public void SetCheckpoint(Vector3 pos)
+        {
+            _spawnPos = pos;
         }
 
         private IEnumerator RespawnAfterDelay()

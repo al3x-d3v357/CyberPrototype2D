@@ -5,6 +5,9 @@ namespace CyberPrototype.Gameplay
 {
     public class SciFiHUDController : MonoBehaviour
     {
+        public AndroidEnemyAI bossTarget;
+        public GameObject BossHudPanel { get; private set; }
+
         private CyberPlayerController _player;
 
         private Image _playerHpFill;
@@ -18,10 +21,14 @@ namespace CyberPrototype.Gameplay
         private float _bossDmgTimer;
         private float _lastBossRatio = 1f;
 
+        private void Awake()
+        {
+            BuildHUDCanvas();
+        }
+
         private void Start()
         {
             _player = FindFirstObjectByType<CyberPlayerController>();
-            BuildHUDCanvas();
         }
 
         private void BuildHUDCanvas()
@@ -51,10 +58,19 @@ namespace CyberPrototype.Gameplay
                 out _playerAmmoFill);
 
             // --- TARGET / BOSS HUD (Top-Right) ---
-            CreateUIImage(canvasGo.transform, "BossPortrait", "boss_portrait",
+            var bossPanel = new GameObject("BossHudPanel");
+            bossPanel.transform.SetParent(canvasGo.transform, false);
+            var bpRt = bossPanel.AddComponent<RectTransform>();
+            bpRt.anchorMin = Vector2.zero;
+            bpRt.anchorMax = Vector2.one;
+            bpRt.offsetMin = Vector2.zero;
+            bpRt.offsetMax = Vector2.zero;
+            BossHudPanel = bossPanel;
+
+            CreateUIImage(bossPanel.transform, "BossPortrait", "boss_portrait",
                 new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-82f, -82f), new Vector2(100f, 100f));
 
-            CreateBarStack(canvasGo.transform, "BossHP", "boss_hp",
+            CreateBarStack(bossPanel.transform, "BossHP", "boss_hp",
                 new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-326f, -66f), new Vector2(360f, 44f),
                 Image.OriginHorizontal.Right, out _bossHpFill, out _bossHpDamage);
         }
@@ -70,18 +86,21 @@ namespace CyberPrototype.Gameplay
                 if (_playerAmmoFill != null) _playerAmmoFill.fillAmount = ammoRatio;
             }
 
-            // Track closest alive enemy for top-right target bar
-            var enemies = FindObjectsByType<AndroidEnemyAI>(FindObjectsSortMode.None);
-            AndroidEnemyAI target = null;
-            float bestDist = float.MaxValue;
-            foreach (var e in enemies)
+            // Track explicit bossTarget or closest alive enemy for top-right target bar
+            AndroidEnemyAI target = bossTarget;
+            if (target == null)
             {
-                if (e.IsDead) continue;
-                float d = _player != null ? Mathf.Abs(e.transform.position.x - _player.transform.position.x) : 0f;
-                if (d < bestDist)
+                var enemies = FindObjectsByType<AndroidEnemyAI>(FindObjectsSortMode.None);
+                float bestDist = float.MaxValue;
+                foreach (var e in enemies)
                 {
-                    bestDist = d;
-                    target = e;
+                    if (e.IsDead) continue;
+                    float d = _player != null ? Mathf.Abs(e.transform.position.x - _player.transform.position.x) : 0f;
+                    if (d < bestDist)
+                    {
+                        bestDist = d;
+                        target = e;
+                    }
                 }
             }
 

@@ -1,0 +1,271 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 960" width="1400" height="960">
+
+  <defs>
+    
+    <linearGradient id="armorFront" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9A66E6" />
+      <stop offset="45%" stop-color="#5B2F9E" />
+      <stop offset="100%" stop-color="#2B1252" />
+    </linearGradient>
+
+    
+    <linearGradient id="armorMid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6B3CB5" />
+      <stop offset="60%" stop-color="#3A1B6E" />
+      <stop offset="100%" stop-color="#1B0A36" />
+    </linearGradient>
+
+    
+    <linearGradient id="armorBack" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A2780" />
+      <stop offset="60%" stop-color="#28124D" />
+      <stop offset="100%" stop-color="#120726" />
+    </linearGradient>
+
+    
+    <linearGradient id="undersuit" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#251340" />
+      <stop offset="100%" stop-color="#10071F" />
+    </linearGradient>
+
+    
+    <linearGradient id="gunMetal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4E436E" />
+      <stop offset="45%" stop-color="#292040" />
+      <stop offset="100%" stop-color="#130E21" />
+    </linearGradient>
+
+    <linearGradient id="gunAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7B49C7" />
+      <stop offset="100%" stop-color="#3C1E6B" />
+    </linearGradient>
+
+    
+    <radialGradient id="neonNode" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="45%" stop-color="#FF7AE6" />
+      <stop offset="80%" stop-color="#E619B8" />
+      <stop offset="100%" stop-color="#9B00D9" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="neonBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="35%" stop-color="#FF6BE0" />
+      <stop offset="100%" stop-color="#B800FF" stop-opacity="0.15" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect id="bg_preview" x="0" y="0" width="1400" height="960" fill="#FFFFFF" />
+
+  
+  <g id="head" transform="translate(150, 170)">
+    
+    <path d="M-16,-24 L16,-24 L18,10 C8,16 -8,16 -16,10 Z" fill="url(#undersuit)" stroke="#120721" stroke-width="3" />
+    <path d="M-8,-18 L-6,8 M6,-18 L8,8" stroke="#6E3FB8" stroke-width="2" />
+
+    
+    <path d="M-4,-112 C28,-112 46,-90 46,-60 L44,-34 C42,-18 28,-10 8,-10 C-18,-10 -42,-24 -46,-54 C-50,-88 -32,-112 -4,-112 Z" fill="url(#armorFront)" stroke="#120721" stroke-width="3.5" stroke-linejoin="round" />
+
+    
+    <path d="M-46,-54 C-44,-82 -28,-104 -2,-106 C-16,-84 -18,-54 -14,-14 C-32,-20 -44,-34 -46,-54 Z" fill="url(#armorMid)" stroke="#120721" stroke-width="2.5" />
+
+    
+    <path d="M12,-76 L45,-72 L44,-44 L14,-40 C4,-48 4,-66 12,-76 Z" fill="#120724" stroke="#120721" stroke-width="2.5" />
+
+    
+    <polygon points="18,-66 40,-64 38,-53 16,-54" fill="#FF33CC" opacity="0.45" />
+    <polygon points="20,-63 38,-62 36,-56 19,-57" fill="#FFFFFF" />
+
+    
+    <polygon points="34,-94 40,-84 34,-74 28,-84" fill="#FF47D1" stroke="#FFFFFF" stroke-width="1.2" />
+
+    
+    <path d="M10,-36 L44,-40 L40,-20 C32,-12 18,-10 4,-12 Z" fill="url(#armorMid)" stroke="#120721" stroke-width="2.5" />
+
+    
+    <path d="M-16,-56 L-54,-100 L-44,-42 L-24,-34 Z" fill="url(#armorFront)" stroke="#120721" stroke-width="3" stroke-linejoin="round" />
+    <circle cx="-18" cy="-54" r="10" fill="url(#undersuit)" stroke="#120721" stroke-width="2.5" />
+    <circle cx="-18" cy="-54" r="6" fill="url(#neonNode)" />
+
+    
+    <path d="M-8,-102 C10,-104 26,-96 34,-86" fill="none" stroke="#CFA6FF" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+  </g>
+
+  
+  <g id="torso" transform="translate(350, 210)">
+    
+    <path d="M-26,-152 L22,-152 L38,-122 C44,-92 38,-56 26,-24 L20,8 C6,14 -14,14 -26,8 L-34,-34 C-42,-74 -42,-116 -26,-152 Z" fill="url(#undersuit)" stroke="#120721" stroke-width="3.5" />
+
+    
+    <path d="M-24,-154 L24,-154 L30,-136 L-28,-136 Z" fill="url(#armorMid)" stroke="#120721" stroke-width="3" />
+
+    
+    <path d="M-22,-136 L28,-134 C44,-116 48,-82 36,-54 L12,-42 L-26,-56 C-38,-82 -36,-114 -22,-136 Z" fill="url(#armorFront)" stroke="#120721" stroke-width="3.5" stroke-linejoin="round" />
+
+    
+    <path d="M-40,-124 L-22,-132 L-24,-58 L-38,-68 Z" fill="url(#armorMid)" stroke="#120721" stroke-width="3" stroke-linejoin="round" />
+    <line x1="-34" y1="-112" x2="-32" y2="-76" stroke="#FF5CD6" stroke-width="3" stroke-linecap="round" />
+
+    
+    <path d="M-24,-52 L24,-44 L18,4 C4,10 -12,10 -22,4 Z" fill="url(#armorMid)" stroke="#120721" stroke-width="3" />
+    <path d="M-18,-28 L20,-24 M-16,-10 L18,-8" stroke="#120721" stroke-width="2.5" />
+
+    
+    <polygon points="18,-112 31,-94 18,-76 5,-94" fill="#FF2EC7" opacity="0.45" />
+    <polygon points="18,-108 28,-94 18,-80 8,-94" fill="#FF66DE" stroke="#FFFFFF" stroke-width="2" />
+    <path d="M-14,-110 L2,-94 L-12,-70" fill="none" stroke="#FF5CD6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M-16,-40 L14,-34" fill="none" stroke="#FF5CD6" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+
+  
+  <g id="pelvis" transform="translate(540, 150)">
+    <path d="M-32,-26 L32,-26 L38,-2 C34,20 18,34 2,34 C-16,34 -34,18 -36,-2 Z" fill="url(#undersuit)" stroke="#120721" stroke-width="3.5" />
+    
+    <path d="M-34,-26 L34,-26 L36,-4 L-36,-4 Z" fill="url(#armorFront)" stroke="#120721" stroke-width="3" />
+    
+    <path d="M-14,-4 L26,-4 L20,26 C10,32 -4,32 -12,24 Z" fill="url(#armorMid)" stroke="#120721" stroke-width="2.5" />
+    
+    <polygon points="12,-24 22,-15 12,-6 2,-15" fill="#FF5CD6" stroke="#FFFFFF" stroke-width="1.6" />
+    <circle cx="-18" cy="-15" r="4.5" fill="url(#neonNode)" />
+  </g>
+
+  
+  <g id="rifle" transform="translate(800, 150)">
+    
+    <path d="M-86,-22 L-24,-24 L-20,6 L-68,8 L-86,20 Z" fill="url(#gunMetal)" stroke="#120721" stroke-width="3.5" stroke-linejoin="round" />
+    <rect x="-78" y="-14" width="38" height="10" rx="3" fill="#130A24" stroke="#4D2A87" stroke-width="1.5" />
+
+    
+    <path d="M-12,-4 L14,-4 L20,34 L-4,38 Z" fill="url(#gunMetal)" stroke="#120721" stroke-width="3.5" stroke-linejoin="round" />
+    <path d="M12,4 L36,4 L34,20 L14,20" fill="none" stroke="#120721" stroke-width="3" />
+
+    
+    <path d="M-28,-28 L128,-28 L142,-16 L138,10 L-22,10 Z" fill="url(#gunMetal)" stroke="#120721" stroke-width="3.5" stroke-linejoin="round" />
+
+    
+    <path d="M-18,-28 L112,-28 L124,-14 L-12,-14 Z" fill="url(#gunAccent)" stroke="#120721" stroke-width="2.5" />
+
+    
+    <path d="M8,-46 L72,-46 L82,-28 L0,-28 Z" fill="url(#gunMetal)" stroke="#120721" stroke-width="3" stroke-linejoin="round" />
+    <rect x="20" y="-41" width="40" height="8" rx="2" fill="#FF47D1" stroke="#FFFFFF" stroke-width="1.2" />
+
+    
+    <path d="M46,8 L76,8 L84,36 L54,36 Z" fill="url(#gunAccent)" stroke="#120721" stroke-width="3" stroke-linejoin="round" />
+    <line x1="60" y1="14" x2="66" y2="30" stroke="#FF6BE0" stroke-width="3" stroke-linecap="round" />
+
+    
+    <path d="M124,-26 L204,-26 L210,-12 L198,6 L124,6 Z" fill="url(#gunMetal)" stroke="#120721" stroke-width="3.5" stroke-linejoin="round" />
+    
+    <rect x="202" y="-22" width="22" height="16" rx="2" fill="#23193A" stroke="#120721" stroke-width="3" />
+    <line x1="210" y1="-22" x2="210" y2="-6" stroke="#FF5CD6" stroke-width="2.5" />
+
+    
+    <rect x="10" y="-12" width="178" height="6" rx="3" fill="#FF33CC" />
+    <rect x="14" y="-10.5" width="170" height="3" rx="1.5" fill="#FFFFFF" />
+    <circle cx="96" cy="-9" r="8" fill="url(#neonNode)" />
+  </g>
+
+  
+  <g id="muzzle_flash" transform="translate(1160, 150)">
+    <polygon points="-8,0 16,-44 26,-16 110,0 26,16 16,44" fill="url(#neonBeam)" opacity="0.85" />
+    <polygon points="-4,0 20,-26 32,-8 88,0 32,8 20,26" fill="#FF6BE0" />
+    <polygon points="0,0 16,-12 24,-4 58,0 24,4 16,12" fill="#FFFFFF" />
+    <circle cx="10" cy="0" r="14" fill="url(#neonNode)" />
+  </g>
+
+  
+  <g id="upper_arm_r" transform="translate(150, 380)">
+    
+    <path d="M-18,-8 L18,-8 L16,96 C12,106 -12,106 -16,96 Z" fill="url(#undersuit)" stroke="#120721" stroke-width="3.5" />
+    
+    <path d="M-17,20 L17,20 L14,88 C6,94 -6,94 -14,88 Z" fill="url(#armorMid)" stroke="#120721" stroke-width="2.5" />
+    <line x1="2" y1="30" x2="2" y2="78" stroke="#FF5CD6" stroke-width="3" stroke-linecap="round" />
+    
+    <path d="M-28,-12 C-24,-30 22,-30 28,-8 L24,22 L-24,24 Z" fill="url(#armorFront)" stroke="#120721" stroke-width="3.5" stroke-linejoin="round" />
+    <path d="M-22,-16 L22,-16 L24,4 L-24,6 Z" fill="#8452D1" opacity="0.5" />
+    <circle cx="2" cy="-2" r="8" fill="url(#neonNode)" />
+  </g>
+
+  <g id="forearm_r" transform="translate(300, 380)">
+    <path d="M-16,-6 C-16,-14 16,-14 16,-6 L20,28 L13,92 C8,98 -8,98 -13,92 L-18,24 Z" fill="url(#armorFront)" stroke="#120721" stroke-width="3.5" stroke-linejoin="round" />
+    <path d="M-14,18 L18,18 L13,84 L-12,84 Z" fill="url(#armorMid)" stroke="#120721" stroke-width="2.5" />
+    <line x1="6" y1="24" x2="4" y2="78" stroke="#FF5CD6" stroke-width="3" stroke-linecap="round" />
+    <circle cx="4" cy="84" r="5" fill="url(#neonNode)" />
+  </g>
+
+  <g id="hand_r" transform="translate(430, 410)">
+    <path d="M-12,-8 L12,-8 L18,12 C20,26 14,42 2,42 L-10,40 C-16,32 -16,12 -12,-8 Z" fill="url(#armorMid)" stroke="#120721" stroke-width="3.5" stroke-linejoin="round" />
+    <path d="M-4,16 L16,16 M-2,26 L14,26" stroke="#120721" stroke-width="2" />
+    <circle cx="-2" cy="8" r="5" fill="url(#neonNode)" />
+  </g>
+
+  
+  <g id="upper_arm_l" transform="translate(650, 380)">
+    <path d="M-18,-8 L18,-8 L16,96 C12,106 -12,106 -16,96 Z" fill="url(#undersuit)" stroke="#120721" stroke-width="3.5" />
+    <path d="M-17,20 L17,20 L14,88 C6,94 -6,94 -14,88 Z" fill="url(#armorBack)" stroke="#120721" stroke-width="2.5" />
+    <line x1="2" y1="30" x2="2" y2="78" stroke="#D945B8" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M-28,-12 C-24,-30 22,-30 28,-8 L24,22 L-24,24 Z" fill="url(#armorBack)" stroke="#120721" stroke-width="3.5" stroke-linejoin="round" />
+    <circle cx="2" cy="-2" r="6.5" fill="url(#neonNode)" />
+  </g>
+
+  <g id="forearm_l" transform="translate(800, 380)">
+    <path d="M-16,-6 C-16,-14 16,-14 16,-6 L20,28 L13,92 C8,98 -8,98 -13,92 L-18,24 Z" fill="url(#armorBack)" stroke="#120721" stroke-width="3.5" stroke-linejoin="round" />
+    <line x1="6" y1="24" x2="4" y2="78" stroke="#D945B8" stroke-width="2.5" stroke-linecap="round" />
+    <circle cx="4" cy="84" r="4.5" fill="url(#neonNode)" />
+  </g>
+
+  <g id="hand_l" transform="translate(930, 410)">
+    <path d="M-12,-8 L12,-8 L18,12 C20,26 14,42 2,42 L-10,40 C-16,32 -16,12 -12,-8 Z" fill="url(#armorBack)" stroke="#120721" stroke-width="3.5" stroke-linejoin="round" />
+    <circle cx="-2" cy="8" r="4.5" fill="url(#neonNode)" />
+  </g>
+
+  
+  <g id="thigh_r" transform="translate(150, 680)">
+    <path d="M-28,-10 C-26,-26 26,-26 30,-4 L32,48 L22,140 C16,152 -16,152 -20,140 L-30,44 Z" fill="url(#armorFront)" stroke="#120721" stroke-width="3.5" stroke-linejoin="round" />
+    <path d="M-24,26 L26,26 L18,132 L-16,132 Z" fill="url(#armorMid)" stroke="#120721" stroke-width="2.5" />
+    
+    <ellipse cx="-2" cy="14" rx="10" ry="15" fill="url(#neonNode)" />
+    <path d="M2,34 L8,126" stroke="#FF5CD6" stroke-width="3.2" stroke-linecap="round" />
+    <circle cx="6" cy="134" r="5.5" fill="url(#neonNode)" />
+  </g>
+
+  <g id="shin_r" transform="translate(310, 680)">
+    <path d="M-20,-8 C-18,-20 18,-20 22,-8 L24,36 L16,144 C10,154 -10,154 -14,144 L-24,42 Z" fill="url(#armorFront)" stroke="#120721" stroke-width="3.5" stroke-linejoin="round" />
+    
+    <path d="M-18,-14 L22,-14 L28,12 L16,26 L-18,20 Z" fill="url(#armorMid)" stroke="#120721" stroke-width="3" stroke-linejoin="round" />
+    <circle cx="10" cy="4" r="6" fill="url(#neonNode)" />
+    
+    <path d="M8,32 L6,132" stroke="#FF5CD6" stroke-width="3" stroke-linecap="round" />
+    <circle cx="4" cy="138" r="5.5" fill="url(#neonNode)" />
+  </g>
+
+  <g id="foot_r" transform="translate(470, 750)">
+    <path d="M-20,-14 L14,-14 L26,2 L58,12 C64,18 64,32 52,36 L-20,36 C-26,32 -26,10 -20,-14 Z" fill="url(#armorFront)" stroke="#120721" stroke-width="3.5" stroke-linejoin="round" />
+    
+    <path d="M-22,26 L60,26 L54,36 L-20,36 Z" fill="#160929" />
+    
+    <path d="M26,4 L56,12 L58,26 L24,26 Z" fill="url(#armorMid)" stroke="#120721" stroke-width="2.5" />
+    <circle cx="-4" cy="4" r="6" fill="url(#neonNode)" />
+  </g>
+
+  
+  <g id="thigh_l" transform="translate(720, 680)">
+    <path d="M-28,-10 C-26,-26 26,-26 30,-4 L32,48 L22,140 C16,152 -16,152 -20,140 L-30,44 Z" fill="url(#armorBack)" stroke="#120721" stroke-width="3.5" stroke-linejoin="round" />
+    <ellipse cx="-2" cy="14" rx="8.5" ry="13" fill="url(#neonNode)" />
+    <path d="M2,34 L8,126" stroke="#D945B8" stroke-width="2.8" stroke-linecap="round" />
+  </g>
+
+  <g id="shin_l" transform="translate(880, 680)">
+    <path d="M-20,-8 C-18,-20 18,-20 22,-8 L24,36 L16,144 C10,154 -10,154 -14,144 L-24,42 Z" fill="url(#armorBack)" stroke="#120721" stroke-width="3.5" stroke-linejoin="round" />
+    <path d="M-18,-14 L22,-14 L28,12 L16,26 L-18,20 Z" fill="#2B144F" stroke="#120721" stroke-width="3" stroke-linejoin="round" />
+    <circle cx="10" cy="4" r="5" fill="url(#neonNode)" />
+    <path d="M8,32 L6,132" stroke="#D945B8" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+
+  <g id="foot_l" transform="translate(1040, 750)">
+    <path d="M-20,-14 L14,-14 L26,2 L58,12 C64,18 64,32 52,36 L-20,36 C-26,32 -26,10 -20,-14 Z" fill="url(#armorBack)" stroke="#120721" stroke-width="3.5" stroke-linejoin="round" />
+    <path d="M-22,26 L60,26 L54,36 L-20,36 Z" fill="#120721" />
+    <circle cx="-4" cy="4" r="5" fill="url(#neonNode)" />
+  </g>
+</svg>
