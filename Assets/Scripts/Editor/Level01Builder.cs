@@ -172,7 +172,7 @@ namespace CyberPrototype.Editor
                             tmGround.SetTile(cell, GetTile("slope_down_45"));
                             break;
                         case 'C':
-                            tmGround.SetTile(cell, GetTile("crate_tech"));
+                            CreatePushableCrate(interactablesRoot.transform, $"PushableCrate_{x}_{y}", new Vector3(x + 0.5f, y + 0.5f, 0f));
                             break;
                         case '<':
                             tmPlats.SetTile(cell, GetTile("plat_left"));
@@ -216,6 +216,14 @@ namespace CyberPrototype.Editor
             }
 
             if (zone3Checkpoint != null) zone3Checkpoint.barrierToDisable = zone3Barrier;
+
+            // Force Tilemaps & CompositeCollider2D to bake collision geometry
+            tmGround.RefreshAllTiles();
+            tmPlats.RefreshAllTiles();
+            tmHazards.RefreshAllTiles();
+            Physics2D.SyncTransforms();
+            gCc.GenerateGeometry();
+            pCc.GenerateGeometry();
 
             if (camFollow != null && playerGo != null)
                 camFollow.target = playerGo.transform;
@@ -299,17 +307,19 @@ namespace CyberPrototype.Editor
                     if (!Directory.Exists("Assets/Tiles")) Directory.CreateDirectory("Assets/Tiles");
                     string tilePath = $"Assets/Tiles/{name}.asset";
                     var tile = AssetDatabase.LoadAssetAtPath<Tile>(tilePath);
+                    bool isSlope = (name == "slope_up_45" || name == "slope_down_45");
+                    var colType = isSlope ? Tile.ColliderType.Sprite : Tile.ColliderType.Grid;
                     if (tile == null)
                     {
                         tile = ScriptableObject.CreateInstance<Tile>();
                         tile.sprite = sprite;
-                        tile.colliderType = Tile.ColliderType.Sprite;
+                        tile.colliderType = colType;
                         AssetDatabase.CreateAsset(tile, tilePath);
                     }
                     else
                     {
                         tile.sprite = sprite;
-                        tile.colliderType = Tile.ColliderType.Sprite;
+                        tile.colliderType = colType;
                         EditorUtility.SetDirty(tile);
                     }
                     _tiles[name] = tile;
@@ -334,6 +344,28 @@ namespace CyberPrototype.Editor
                 dataProvider.Apply();
                 importer.SaveAndReimport();
             }
+        }
+
+        private static void CreatePushableCrate(Transform parent, string name, Vector3 pos)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.transform.position = pos;
+
+            var sr = go.AddComponent<SpriteRenderer>();
+            if (_sprites.TryGetValue("crate_tech", out var sp)) sr.sprite = sp;
+            sr.sortingOrder = 14;
+
+            var rb = go.AddComponent<Rigidbody2D>();
+            rb.bodyType = RigidbodyType2D.Dynamic;
+            rb.mass = 2.0f;
+            rb.linearDamping = 6.0f;
+            rb.gravityScale = 2.8f;
+            rb.freezeRotation = true;
+
+            var col = go.AddComponent<BoxCollider2D>();
+            col.size = new Vector2(0.96f, 0.96f);
+            col.sharedMaterial = new PhysicsMaterial2D("CrateSlide") { friction = 0.25f, bounciness = 0f };
         }
 
         private static void CreateBarrierTile(Transform parent, Vector3 pos)
