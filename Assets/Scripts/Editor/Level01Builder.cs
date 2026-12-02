@@ -91,17 +91,19 @@ namespace CyberPrototype.Editor
             var gRb = tmGround.gameObject.AddComponent<Rigidbody2D>();
             gRb.bodyType = RigidbodyType2D.Static;
             var gTc = tmGround.gameObject.AddComponent<TilemapCollider2D>();
-            gTc.compositeOperation = Collider2D.CompositeOperation.Merge;
             var gCc = tmGround.gameObject.AddComponent<CompositeCollider2D>();
+            gCc.generationType = CompositeCollider2D.GenerationType.Synchronous;
             gCc.sharedMaterial = noFriction;
+            gTc.compositeOperation = Collider2D.CompositeOperation.Merge;
 
             // One-Way Platforms CompositeCollider2D + PlatformEffector2D
             var pRb = tmPlats.gameObject.AddComponent<Rigidbody2D>();
             pRb.bodyType = RigidbodyType2D.Static;
             var pTc = tmPlats.gameObject.AddComponent<TilemapCollider2D>();
-            pTc.compositeOperation = Collider2D.CompositeOperation.Merge;
             var pCc = tmPlats.gameObject.AddComponent<CompositeCollider2D>();
+            pCc.generationType = CompositeCollider2D.GenerationType.Synchronous;
             pCc.usedByEffector = true;
+            pTc.compositeOperation = Collider2D.CompositeOperation.Merge;
             var pEff = tmPlats.gameObject.AddComponent<PlatformEffector2D>();
             pEff.useOneWay = true;
             pEff.surfaceArc = 170f;
@@ -221,9 +223,13 @@ namespace CyberPrototype.Editor
             tmGround.RefreshAllTiles();
             tmPlats.RefreshAllTiles();
             tmHazards.RefreshAllTiles();
+            gTc.ProcessTilemapChanges();
+            pTc.ProcessTilemapChanges();
+            hTc.ProcessTilemapChanges();
             Physics2D.SyncTransforms();
             gCc.GenerateGeometry();
             pCc.GenerateGeometry();
+            Debug.Log($"[CyberPrototype] Ground paths={gCc.pathCount}, Plat paths={pCc.pathCount}");
 
             if (camFollow != null && playerGo != null)
                 camFollow.target = playerGo.transform;

@@ -1,12 +1,21 @@
 # CyberPrototype2D — Protótipo 2D Unity + DragonBones 5.5 + Controle Xbox
 
-**Versão Atual:** `v10`
+**Versão Atual:** `v12`
 
 Protótipo 2D criado via **Unity CLI** (`6000.6.8f1`, template `com.unity.template.universal-2d`) integrando todas as animações DragonBones 5.5 (30 FPS) da **Personagem Cibernética Roxa** (Player) e do **Androide Branco** (Inimigo), com suporte completo ao controle de **Xbox**, blending analógico de `walk` ↔ `run`, cenário modular Sci-Fi e HUD de 4 camadas com damage trail.
 
 ---
 
 ## Histórico de Versões
+
+### v12 — 2026-12-01
+- Correção definitiva das colisões dos Tilemaps em `Level01Builder.cs`:
+  - `CompositeCollider2D` adicionado antes da atribuição de `compositeOperation = Merge`, com `generationType = Synchronous`, `ProcessTilemapChanges()` nos três Tilemaps (`TM_Ground_Solid`, `TM_Platforms_1Way`, `TM_Hazards`) e `GenerateGeometry()` antes de salvar `Level_01_Lab.unity`.
+  - Validação confirmada no build: `Ground paths=2` e `Plat paths=5` (antes estavam vazios `[]`).
+
+### v11 — 2026-11-30
+- Correção dos colisores dos Tiles em `Level01Builder.cs` / `Assets/Tiles/*.asset`: tiles sólidos/plataformas/hazards configurados como `Tile.ColliderType.Grid` (1×1 garantido) e rampas (`slope_up_45`, `slope_down_45`) como `Tile.ColliderType.Sprite`, com `RefreshAllTiles()` e `GenerateGeometry()` gerando a geometria do `CompositeCollider2D` ao salvar `Level_01_Lab.unity`.
+- Caixas (`crate_tech`) convertidas em objetos físicos dinâmicos empurráveis (`PushableCrate_*` com `Rigidbody2D` dinâmico, `freezeRotation = true` e `BoxCollider2D`) para uso em puzzles e cobertura.
 
 ### v10 — 2026-11-30
 - Implementação completa da **Fase 1 ("Setor 01 — Laboratório de Contenção")** em `Assets/Scenes/Level_01_Lab.unity` (grade `68×10` construída via `Level01Builder.cs`):
