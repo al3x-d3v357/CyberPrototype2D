@@ -27,6 +27,14 @@ namespace CyberPrototype.Gameplay
 
         private void OnTriggerEnter2D(Collider2D other)
         {
+            var smart = other.GetComponentInParent<SmartEnemyAI2D>();
+            if (smart != null && !smart.IsDead)
+            {
+                smart.TakeDamage(damage);
+                Destroy(gameObject);
+                return;
+            }
+
             var enemy = other.GetComponentInParent<AndroidEnemyAI>();
             if (enemy != null && !enemy.IsDead)
             {

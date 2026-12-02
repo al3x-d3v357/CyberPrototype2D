@@ -1,12 +1,20 @@
 # CyberPrototype2D — Protótipo 2D Unity + DragonBones 5.5 + Controle Xbox
 
-**Versão Atual:** `v12`
+**Versão Atual:** `v13`
 
 Protótipo 2D criado via **Unity CLI** (`6000.6.8f1`, template `com.unity.template.universal-2d`) integrando todas as animações DragonBones 5.5 (30 FPS) da **Personagem Cibernética Roxa** (Player) e do **Androide Branco** (Inimigo), com suporte completo ao controle de **Xbox**, blending analógico de `walk` ↔ `run`, cenário modular Sci-Fi e HUD de 4 camadas com damage trail.
 
 ---
 
 ## Histórico de Versões
+
+### v13 — 2026-12-01
+- Implementação completa das 6 novas mecânicas táticas na Fase 1 (`Level_01_Lab.unity` via `Level01Builder.cs`):
+  1. **Cobertura nas Caixas (`CoverCrate.cs` + `PlayerCoverSystem.cs`):** agachar atrás das caixas (`S` / `Seta Baixo` / `Ctrl` / Analógico ou D-Pad Baixo no Xbox) reduz a hitbox e absorve projéteis vindos do lado oposto.
+  2. **Plataformas Móveis Verticais (`MovingPlatform2D.cs`):** elevador na Zona 1, travessia sincronizada sobre o fosso de plasma na Zona 2 e elevador de recuo superior na Zona 3 com transporte suave do Player (`Rigidbody2D.Kinematic`).
+  3. **Recarga Exclusiva por Cartucho + Balão da Arma (`WeaponAmmoAndTankController.cs` + `AmmoCartridgePickup.cs`):** removida a recarga manual por botão; o tanque visual acoplado ao osso `rifle` esvazia suavemente (ciano → âmbar → vermelho) e pulsa ao coletar cartuchos no cenário ou dropados por inimigos.
+  4. **Combate de Espada (`PlayerSwordCombat.cs`):** combo de 3 golpes (`E` / `L` / Botão Direito do Mouse / `A` no Xbox) com knockback, VFX de corte e deflexão de projéteis inimigos.
+  5. **IA Inimiga Aprimorada (`SmartEnemyAI2D.cs` + `EnemyProjectile.cs`):** detecção de borda e fosso de hazard, telegrafia de `0.4s` (`!`) antes da rajada de 3 tiros, flanqueamento quando o Player está em cobertura e drop garantido de cartucho ao morrer.
 
 ### v12 — 2026-12-01
 - Correção definitiva das colisões dos Tilemaps em `Level01Builder.cs`:

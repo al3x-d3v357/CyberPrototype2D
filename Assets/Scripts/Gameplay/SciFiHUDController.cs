@@ -5,10 +5,11 @@ namespace CyberPrototype.Gameplay
 {
     public class SciFiHUDController : MonoBehaviour
     {
-        public AndroidEnemyAI bossTarget;
+        public SmartEnemyAI2D bossTarget;
         public GameObject BossHudPanel { get; private set; }
 
         private CyberPlayerController _player;
+        private WeaponAmmoAndTankController _weapon;
 
         private Image _playerHpFill;
         private Image _playerHpDamage;
@@ -29,6 +30,7 @@ namespace CyberPrototype.Gameplay
         private void Start()
         {
             _player = FindFirstObjectByType<CyberPlayerController>();
+            if (_player != null) _weapon = _player.GetComponent<WeaponAmmoAndTankController>();
         }
 
         private void BuildHUDCanvas()
@@ -82,15 +84,17 @@ namespace CyberPrototype.Gameplay
                 float hpRatio = Mathf.Clamp01((float)_player.CurrentHp / Mathf.Max(1, _player.maxHp));
                 UpdateBarWithTrail(_playerHpFill, _playerHpDamage, hpRatio, ref _playerDmgTimer);
 
-                float ammoRatio = Mathf.Clamp01((float)_player.CurrentAmmo / Mathf.Max(1, _player.maxAmmo));
+                float ammoRatio = _weapon != null
+                    ? Mathf.Clamp01((float)_weapon.currentAmmo / Mathf.Max(1, _weapon.maxAmmo))
+                    : 1f;
                 if (_playerAmmoFill != null) _playerAmmoFill.fillAmount = ammoRatio;
             }
 
             // Track explicit bossTarget or closest alive enemy for top-right target bar
-            AndroidEnemyAI target = bossTarget;
+            SmartEnemyAI2D target = bossTarget;
             if (target == null)
             {
-                var enemies = FindObjectsByType<AndroidEnemyAI>(FindObjectsSortMode.None);
+                var enemies = FindObjectsByType<SmartEnemyAI2D>(FindObjectsSortMode.None);
                 float bestDist = float.MaxValue;
                 foreach (var e in enemies)
                 {
@@ -104,7 +108,7 @@ namespace CyberPrototype.Gameplay
                 }
             }
 
-            float bossRatio = target != null ? Mathf.Clamp01((float)target.CurrentHp / Mathf.Max(1, target.maxHp)) : 0f;
+            float bossRatio = target != null ? Mathf.Clamp01((float)target.CurrentHp / Mathf.Max(1, target.maxHealth)) : 0f;
             if (bossRatio > _lastBossRatio + 0.05f && _bossHpDamage != null)
                 _bossHpDamage.fillAmount = bossRatio; // new target
             _lastBossRatio = bossRatio;

@@ -125,7 +125,7 @@ namespace CyberPrototype.Editor
             bossExitBarrier.transform.SetParent(interactablesRoot.transform, false);
 
             GameObject playerGo = null;
-            AndroidEnemyAI bossAi = null;
+            SmartEnemyAI2D bossAi = null;
             CheckpointTerminal zone3Checkpoint = null;
 
             // 3. Parse 68 x 10 Grid
@@ -174,19 +174,17 @@ namespace CyberPrototype.Editor
                             tmGround.SetTile(cell, GetTile("slope_down_45"));
                             break;
                         case 'C':
-                            CreatePushableCrate(interactablesRoot.transform, $"PushableCrate_{x}_{y}", new Vector3(x + 0.5f, y + 0.5f, 0f));
+                            CreateCoverCrate(interactablesRoot.transform, $"CoverCrate_{x}_{y}", new Vector3(x + 0.5f, y + 0.5f, 0f));
                             break;
                         case '<':
-                            tmPlats.SetTile(cell, GetTile("plat_left"));
-                            break;
                         case '-':
-                            tmPlats.SetTile(cell, GetTile("plat_mid"));
-                            break;
                         case '>':
-                            tmPlats.SetTile(cell, GetTile("plat_right"));
-                            break;
                         case '~':
-                            tmPlats.SetTile(cell, GetTile("bridge_grate"));
+                            // Zona 1 (X=6..9) e Zona 2 (X=19..21) usam MovingPlatform2D em vez de tile estático
+                            if ((y == 5 && x >= 6 && x <= 9) || (y == 4 && x >= 19 && x <= 21))
+                                break;
+                            string platTile = c == '<' ? "plat_left" : (c == '>' ? "plat_right" : (c == '~' ? "bridge_grate" : "plat_mid"));
+                            tmPlats.SetTile(cell, GetTile(platTile));
                             break;
                         case '^':
                             tmHazards.SetTile(cell, GetTile("hazard_plasma"));
@@ -216,6 +214,16 @@ namespace CyberPrototype.Editor
                     }
                 }
             }
+
+            // 3b. Moving Vertical Platforms & Ammo Cartridges (3 Tactical Zones)
+            CreateMovingPlatform(interactablesRoot.transform, "MovingPlatform_Zone1_Elevator", new Vector3(7.5f, 3.2f, 0f), 3, new Vector2(0f, 2.8f), 1.6f);
+            CreateCartridgePickup(interactablesRoot.transform, "AmmoPickup_Zone1", new Vector3(7.5f, 6.6f, 0f), 6);
+
+            CreateMovingPlatform(interactablesRoot.transform, "MovingPlatform_Zone2_PlasmaPit", new Vector3(20.0f, 3.0f, 0f), 3, new Vector2(0f, 2.2f), 2.0f);
+
+            CreateMovingPlatform(interactablesRoot.transform, "MovingPlatform_Zone3_Alcove", new Vector3(36.5f, 5.4f, 0f), 2, new Vector2(0f, 1.8f), 1.8f);
+            CreateCartridgePickup(interactablesRoot.transform, "AmmoPickup_Zone3_A", new Vector3(35.8f, 7.8f, 0f), 6);
+            CreateCartridgePickup(interactablesRoot.transform, "AmmoPickup_Zone3_B", new Vector3(37.2f, 7.8f, 0f), 6);
 
             if (zone3Checkpoint != null) zone3Checkpoint.barrierToDisable = zone3Barrier;
 
@@ -352,7 +360,7 @@ namespace CyberPrototype.Editor
             }
         }
 
-        private static void CreatePushableCrate(Transform parent, string name, Vector3 pos)
+        private static void CreateCoverCrate(Transform parent, string name, Vector3 pos)
         {
             var go = new GameObject(name);
             go.transform.SetParent(parent, false);
@@ -362,16 +370,67 @@ namespace CyberPrototype.Editor
             if (_sprites.TryGetValue("crate_tech", out var sp)) sr.sprite = sp;
             sr.sortingOrder = 14;
 
-            var rb = go.AddComponent<Rigidbody2D>();
-            rb.bodyType = RigidbodyType2D.Dynamic;
-            rb.mass = 2.0f;
-            rb.linearDamping = 6.0f;
-            rb.gravityScale = 2.8f;
-            rb.freezeRotation = true;
-
             var col = go.AddComponent<BoxCollider2D>();
             col.size = new Vector2(0.96f, 0.96f);
-            col.sharedMaterial = new PhysicsMaterial2D("CrateSlide") { friction = 0.25f, bounciness = 0f };
+
+            go.AddComponent<CoverCrate>();
+        }
+
+        private static void CreateMovingPlatform(Transform parent, string name, Vector3 pos, int widthTiles, Vector2 moveOffset, float speed)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.transform.position = pos;
+
+            float startX = -0.5f * (widthTiles - 1);
+            for (int i = 0; i < widthTiles; i++)
+            {
+                var tileGo = new GameObject($"PlatTile_{i}");
+                tileGo.transform.SetParent(go.transform, false);
+                tileGo.transform.localPosition = new Vector3(startX + i, 0f, 0f);
+                var sr = tileGo.AddComponent<SpriteRenderer>();
+                string tName = i == 0 ? "plat_left" : (i == widthTiles - 1 ? "plat_right" : "plat_mid");
+                if (_sprites.TryGetValue(tName, out var sp)) sr.sprite = sp;
+                sr.sortingOrder = 13;
+            }
+
+            var rb = go.AddComponent<Rigidbody2D>();
+            rb.bodyType = RigidbodyType2D.Kinematic;
+
+            var col = go.AddComponent<BoxCollider2D>();
+            col.offset = new Vector2(0f, 0.32f);
+            col.size = new Vector2(widthTiles, 0.34f);
+
+            var mp = go.AddComponent<MovingPlatform2D>();
+            mp.moveOffset = moveOffset;
+            mp.speed = speed;
+        }
+
+        private static void CreateCartridgePickup(Transform parent, string name, Vector3 pos, int ammoAmount)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.transform.position = pos;
+
+            var tex = new Texture2D(18, 22, TextureFormat.RGBA32, false);
+            for (int y = 0; y < 22; y++)
+                for (int x = 0; x < 18; x++)
+                {
+                    bool border = x <= 1 || x >= 16 || y <= 1 || y >= 20;
+                    tex.SetPixel(x, y, border ? new Color(0.15f, 0.1f, 0.25f, 1f) : new Color(0.25f, 0.95f, 1f, 1f));
+                }
+            tex.Apply();
+
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = Sprite.Create(tex, new Rect(0, 0, 18, 22), new Vector2(0.5f, 0.5f), 40f);
+            sr.sortingOrder = 18;
+
+            var col = go.AddComponent<BoxCollider2D>();
+            col.isTrigger = true;
+            col.size = new Vector2(0.55f, 0.55f);
+
+            var pickup = go.AddComponent<AmmoCartridgePickup>();
+            pickup.ammoAmount = ammoAmount;
         }
 
         private static void CreateBarrierTile(Transform parent, Vector3 pos)
@@ -422,10 +481,13 @@ namespace CyberPrototype.Editor
             col.sharedMaterial = mat;
 
             go.AddComponent<CyberPlayerController>();
+            go.AddComponent<WeaponAmmoAndTankController>();
+            go.AddComponent<PlayerCoverSystem>();
+            go.AddComponent<PlayerSwordCombat>();
             return go;
         }
 
-        private static AndroidEnemyAI CreateEnemy(Transform parent, string name, Vector3 pos, float facingX, int sortingBase, PhysicsMaterial2D mat, bool isBoss)
+        private static SmartEnemyAI2D CreateEnemy(Transform parent, string name, Vector3 pos, float facingX, int sortingBase, PhysicsMaterial2D mat, bool isBoss)
         {
             var go = new GameObject(name);
             go.transform.SetParent(parent, false);
@@ -449,14 +511,15 @@ namespace CyberPrototype.Editor
             col.size = new Vector2(0.48f, 1.9f);
             col.sharedMaterial = mat;
 
-            var ai = go.AddComponent<AndroidEnemyAI>();
+            var ai = go.AddComponent<SmartEnemyAI2D>();
             if (isBoss)
             {
-                ai.maxHp = 300;
-                ai.walkSpeed = 3.2f;
-                ai.runSpeed = 6.2f;
-                ai.attackCooldown = 0.9f;
-                ai.attackDamage = 20;
+                ai.maxHealth = 300;
+                ai.patrolSpeed = 2.8f;
+                ai.flankSpeed = 4.5f;
+                ai.fireCooldown = 1.2f;
+                ai.meleeDamage = 20;
+                ai.dropCartridgeOnDeath = false;
             }
             return ai;
         }

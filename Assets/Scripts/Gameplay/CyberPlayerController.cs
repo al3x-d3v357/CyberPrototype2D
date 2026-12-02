@@ -34,6 +34,8 @@ namespace CyberPrototype.Gameplay
         private DragonBonesArmaturePlayer _player;
         private Rigidbody2D _rb;
         private BoxCollider2D _col;
+        private WeaponAmmoAndTankController _weapon;
+        private PlayerCoverSystem _cover;
         private Sprite _boltSprite;
         private bool _isActionLocked;
         private float _facing = 1f;
@@ -44,6 +46,8 @@ namespace CyberPrototype.Gameplay
             _player = GetComponent<DragonBonesArmaturePlayer>();
             _rb = GetComponent<Rigidbody2D>();
             _col = GetComponent<BoxCollider2D>();
+            _weapon = GetComponent<WeaponAmmoAndTankController>();
+            _cover = GetComponent<PlayerCoverSystem>();
             _boltSprite = CreateBoltSprite();
             CurrentHp = maxHp;
             CurrentAmmo = maxAmmo;
@@ -54,6 +58,34 @@ namespace CyberPrototype.Gameplay
         {
             _player.OnAnimationComplete += HandleAnimComplete;
             _player.Play("idle");
+            AttachWeaponTankVisual();
+        }
+
+        private void AttachWeaponTankVisual()
+        {
+            if (_weapon == null || _weapon.weaponTankFill != null) return;
+            var rifleBone = _player.GetBoneTransform("rifle");
+            if (rifleBone == null) return;
+
+            var tex = new Texture2D(12, 24, TextureFormat.RGBA32, false);
+            for (int y = 0; y < 24; y++)
+                for (int x = 0; x < 12; x++)
+                    tex.SetPixel(x, y, Color.white);
+            tex.Apply();
+
+            var tankRoot = new GameObject("RifleTankContainer");
+            tankRoot.transform.SetParent(rifleBone, false);
+            tankRoot.transform.localPosition = new Vector3(0.18f, -0.04f, 0f);
+
+            var fillGo = new GameObject("RifleTankFill");
+            fillGo.transform.SetParent(tankRoot.transform, false);
+            var sr = fillGo.AddComponent<SpriteRenderer>();
+            sr.sprite = Sprite.Create(tex, new Rect(0, 0, 12, 24), new Vector2(0.5f, 0f), 120f);
+            sr.sortingOrder = 145;
+
+            _weapon.weaponTankFill = fillGo.transform;
+            _weapon.weaponTankRenderer = sr;
+            _weapon.shrinkAxis = WeaponAmmoAndTankController.ShrinkAxis.ScaleY;
         }
 
         private void HandleAnimComplete(string anim)
@@ -69,9 +101,14 @@ namespace CyberPrototype.Gameplay
             }
         }
 
-        public void TakeHit(int dmg)
+        public void TakeHit(int dmg, float attackerX = float.NaN)
         {
             if (IsDead) return;
+            if (!float.IsNaN(attackerX) && _cover != null && _cover.TryBlockIncomingDamage(dmg, attackerX))
+            {
+                return;
+            }
+
             CurrentHp = Mathf.Max(0, CurrentHp - dmg);
             _isActionLocked = true;
             _rb.linearVelocity = new Vector2(0f, _rb.linearVelocity.y);
@@ -109,62 +146,52 @@ namespace CyberPrototype.Gameplay
         private void Update()
         {
             if (IsDead) return;
+
+            if (_cover != null && _cover.IsInCover)
+            {
+                _rb.linearVelocity = new Vector2(0f, _rb.linearVelocity.y);
+                _player.Play("idle");
+                return;
+            }
+
             ReadInputs(
                 out float moveX,
                 out bool holdRun,
                 out bool pressShoot,
-                out bool pressReload,
                 out bool pressJump,
-                out bool pressBurst,
-                out bool pressMelee
+                out bool pressBurst
             );
 
             var hits = Physics2D.RaycastAll(transform.position + new Vector3(0f, 0.1f, 0f), Vector2.down, 0.25f);
             IsGrounded = false;
             foreach (var h in hits)
             {
-                if (h.collider != null && h.collider.gameObject != gameObject)
+                if (h.collider != null && h.collider.gameObject != gameObject && !h.collider.isTrigger)
                 {
                     IsGrounded = true;
                     break;
                 }
             }
 
-            // Actions (Xbox B = Shoot, X = Reload, Y = Jump, RB = Burst, LB = Melee)
+            // Actions (Xbox B = Shoot, Y = Jump, RB = Burst; Reload only via AmmoCartridgePickup; Sword via PlayerSwordCombat)
             if (!_isActionLocked)
             {
-                if (pressShoot && CurrentAmmo > 0)
+                if (pressShoot && (_weapon != null ? _weapon.TryConsumeAmmo(1) : CurrentAmmo > 0))
                 {
                     _isActionLocked = true;
                     _rb.linearVelocity = new Vector2(0f, _rb.linearVelocity.y);
-                    CurrentAmmo = Mathf.Max(0, CurrentAmmo - 1);
+                    CurrentAmmo = _weapon != null ? _weapon.currentAmmo : Mathf.Max(0, CurrentAmmo - 1);
                     _player.Play("attack_shoot", true);
                     SpawnProjectile();
                     return;
                 }
-                if (pressBurst && CurrentAmmo > 0)
+                if (pressBurst && (_weapon != null ? _weapon.TryConsumeAmmo(3) : CurrentAmmo > 0))
                 {
                     _isActionLocked = true;
                     _rb.linearVelocity = new Vector2(0f, _rb.linearVelocity.y);
-                    CurrentAmmo = Mathf.Max(0, CurrentAmmo - 3);
+                    CurrentAmmo = _weapon != null ? _weapon.currentAmmo : Mathf.Max(0, CurrentAmmo - 3);
                     _player.Play("attack_burst", true);
                     StartCoroutine(FireBurstRoutine());
-                    return;
-                }
-                if (pressReload)
-                {
-                    _isActionLocked = true;
-                    _rb.linearVelocity = new Vector2(0f, _rb.linearVelocity.y);
-                    CurrentAmmo = maxAmmo;
-                    _player.Play("reload", true);
-                    return;
-                }
-                if (pressMelee)
-                {
-                    _isActionLocked = true;
-                    _rb.linearVelocity = new Vector2(_facing * 2.5f, _rb.linearVelocity.y);
-                    _player.Play("attack_melee", true);
-                    PerformMeleeHit();
                     return;
                 }
                 if (pressJump && IsGrounded)
@@ -217,18 +244,14 @@ namespace CyberPrototype.Gameplay
             out float moveX,
             out bool holdRun,
             out bool pressShoot,
-            out bool pressReload,
             out bool pressJump,
-            out bool pressBurst,
-            out bool pressMelee)
+            out bool pressBurst)
         {
             moveX = 0f;
             holdRun = false;
             pressShoot = false;
-            pressReload = false;
             pressJump = false;
             pressBurst = false;
-            pressMelee = false;
 
             var pad = Gamepad.current;
             if (pad != null)
@@ -239,13 +262,12 @@ namespace CyberPrototype.Gameplay
                 else if (Mathf.Abs(dpadX) >= deadzone) moveX = dpadX;
 
                 // Xbox Mapping:
-                // A (buttonSouth) = Melee Attack (coronhada)
+                // A (buttonSouth) = Sword Combo (via PlayerSwordCombat)
                 // B (buttonEast)  = Shoot Projectile
-                // X (buttonWest)  = Reload
                 // Y (buttonNorth) = Jump
-                if (pad.buttonSouth.wasPressedThisFrame) pressMelee = true;
+                // RB              = Burst
+                // LB              = Run
                 if (pad.buttonEast.wasPressedThisFrame) pressShoot = true;
-                if (pad.buttonWest.wasPressedThisFrame) pressReload = true;
                 if (pad.buttonNorth.wasPressedThisFrame) pressJump = true;
                 if (pad.rightShoulder.wasPressedThisFrame) pressBurst = true;
                 if (pad.leftShoulder.isPressed) holdRun = true;
@@ -261,11 +283,13 @@ namespace CyberPrototype.Gameplay
 
                 if (kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed) holdRun = true;
                 if (kb.jKey.wasPressedThisFrame) pressShoot = true;
-                if (kb.rKey.wasPressedThisFrame) pressReload = true;
                 if (kb.spaceKey.wasPressedThisFrame || kb.wKey.wasPressedThisFrame) pressJump = true;
                 if (kb.kKey.wasPressedThisFrame) pressBurst = true;
-                if (kb.lKey.wasPressedThisFrame) pressMelee = true;
             }
+
+            var mouse = Mouse.current;
+            if (mouse != null && mouse.leftButton.wasPressedThisFrame)
+                pressShoot = true;
         }
 
         private void PerformMeleeHit()

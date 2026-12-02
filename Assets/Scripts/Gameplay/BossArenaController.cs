@@ -10,7 +10,7 @@ namespace CyberPrototype.Gameplay
         public GameObject exitBarrier;
 
         [Header("Entidades e HUD")]
-        public AndroidEnemyAI bossEnemy;
+        public SmartEnemyAI2D bossEnemy;
         public GameObject bossHudPanel;
         public CameraFollow2D cameraFollow;
         public float arenaLockX = 58f;
