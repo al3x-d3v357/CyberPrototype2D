@@ -1,0 +1,120 @@
+{
+  "name": "Dragao_Fogo",
+  "width": 2048,
+  "height": 2048,
+  "imagePath": "Dragao_Fogo_tex.png",
+  "SubTexture": [
+    {
+      "name": "part_asa_dir_fogo",
+      "x": 4,
+      "y": 711,
+      "width": 785,
+      "height": 467
+    },
+    {
+      "name": "part_asa_dir_base",
+      "x": 4,
+      "y": 1182,
+      "width": 694,
+      "height": 287
+    },
+    {
+      "name": "part_pata_traseira_sup",
+      "x": 702,
+      "y": 1182,
+      "width": 179,
+      "height": 285
+    },
+    {
+      "name": "part_pata_traseira_inf",
+      "x": 1286,
+      "y": 711,
+      "width": 147,
+      "height": 322
+    },
+    {
+      "name": "part_cauda_seg1",
+      "x": 1232,
+      "y": 1182,
+      "width": 287,
+      "height": 252
+    },
+    {
+      "name": "part_cauda_seg2",
+      "x": 146,
+      "y": 1473,
+      "width": 311,
+      "height": 168
+    },
+    {
+      "name": "part_cauda_seg3",
+      "x": 461,
+      "y": 1473,
+      "width": 299,
+      "height": 102
+    },
+    {
+      "name": "part_ponta_fogo_cauda",
+      "x": 793,
+      "y": 711,
+      "width": 489,
+      "height": 443
+    },
+    {
+      "name": "part_tronco_pescoco",
+      "x": 4,
+      "y": 4,
+      "width": 591,
+      "height": 703
+    },
+    {
+      "name": "part_pata_dianteira_sup",
+      "x": 4,
+      "y": 1473,
+      "width": 138,
+      "height": 206
+    },
+    {
+      "name": "part_pata_dianteira_inf",
+      "x": 1523,
+      "y": 1182,
+      "width": 116,
+      "height": 250
+    },
+    {
+      "name": "part_mandibula",
+      "x": 764,
+      "y": 1473,
+      "width": 212,
+      "height": 100
+    },
+    {
+      "name": "part_cabeca",
+      "x": 885,
+      "y": 1182,
+      "width": 343,
+      "height": 282
+    },
+    {
+      "name": "part_asa_esq_fogo",
+      "x": 599,
+      "y": 4,
+      "width": 868,
+      "height": 670
+    },
+    {
+      "name": "part_asa_esq_base",
+      "x": 1471,
+      "y": 4,
+      "width": 506,
+      "height": 503
+    },
+    {
+      "name": "part_efeitos_fogo",
+      "x": 1643,
+      "y": 1182,
+      "width": 288,
+      "height": 247
+    }
+  ]
+}

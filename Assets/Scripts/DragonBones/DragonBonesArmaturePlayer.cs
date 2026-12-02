@@ -98,6 +98,7 @@ namespace CyberPrototype.DragonBones
         private AnimClip _blendClip;
         private float _currentFrame;
         private float _blendFrame;
+        private int _overridePlayTimes = -1;
         private bool _built;
 
         private void Start()
@@ -373,17 +374,19 @@ namespace CyberPrototype.DragonBones
 
         public IEnumerable<string> GetAnimationNames() => _animations.Keys;
 
-        public void Play(string animName, bool restart = false)
+        public void Play(string animName, bool restart = false, int overridePlayTimes = -1)
         {
             BuildIfNeeded();
             if (!_animations.TryGetValue(animName, out var clip)) return;
-            if (!restart && _activeClip == clip && _blendClip == null) return;
+            if (!restart && _activeClip == clip && _blendClip == null && _overridePlayTimes == overridePlayTimes) return;
 
             _activeClip = clip;
             _blendClip = null;
+            _overridePlayTimes = overridePlayTimes;
             BlendWeight = 0f;
             CurrentAnimation = animName;
-            IsPlayingOneShot = clip.PlayTimes > 0;
+            int effectivePlayTimes = overridePlayTimes >= 0 ? overridePlayTimes : clip.PlayTimes;
+            IsPlayingOneShot = effectivePlayTimes > 0;
             if (restart || CurrentAnimation != animName)
                 _currentFrame = 0f;
         }
@@ -430,7 +433,8 @@ namespace CyberPrototype.DragonBones
                 return;
             }
 
-            if (_activeClip.PlayTimes == 0)
+            int effectivePlayTimes = _overridePlayTimes >= 0 ? _overridePlayTimes : _activeClip.PlayTimes;
+            if (effectivePlayTimes == 0)
             {
                 _currentFrame %= _activeClip.Duration;
             }

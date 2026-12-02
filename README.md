@@ -1,12 +1,21 @@
 # CyberPrototype2D — Protótipo 2D Unity + DragonBones 5.5 + Controle Xbox
 
-**Versão Atual:** `v13`
+**Versão Atual:** `v14`
 
-Protótipo 2D criado via **Unity CLI** (`6000.6.8f1`, template `com.unity.template.universal-2d`) integrando todas as animações DragonBones 5.5 (30 FPS) da **Personagem Cibernética Roxa** (Player) e do **Androide Branco** (Inimigo), com suporte completo ao controle de **Xbox**, blending analógico de `walk` ↔ `run`, cenário modular Sci-Fi e HUD de 4 camadas com damage trail.
+Protótipo 2D criado via **Unity CLI** (`6000.6.8f1`, template `com.unity.template.universal-2d`) integrando todas as animações DragonBones 5.5 (30 FPS) da **Personagem Cibernética Roxa** (Player), do **Androide Branco** (Inimigo) e do **Dragão de Fogo** (Boss), com suporte completo a **Mobile Touch + Controle Xbox + Teclado**, blending analógico de `walk` ↔ `run`, cenário modular Sci-Fi e HUD de 4 camadas com damage trail.
 
 ---
 
 ## Histórico de Versões
+
+### v14 — 2026-12-02
+- **Boss Dragão de Fogo (`FireDragonBossAI.cs` + `DragonBones/Dragao_Fogo`):**
+  - Integrado na arena final (Zona 4) de `Level_01_Lab.unity` em `380 PPU` com suporte a `overridePlayTimes` em `DragonBonesArmaturePlayer.cs` (`voo` e `idle_pairando` em loop, `ataque_fogo` e `voo_rasante` em 1 ciclo).
+  - 2 fases de combate: Sopro de Fogo Violeta (hitbox sincronizada aos frames 15–36 de `efeitos_fogo`), Rasante Incendiário com rastro de fogo no chão (ida e volta na Fase 2 `< 55% HP`), Orbes de Cauda defletíveis pela espada (`TriggerParryStagger()`), Chuva de Brasas com drop tático de cartucho e drop de `item_essencia_dragao` ao morrer.
+- **Itens Colecionáveis (`CollectibleItem.cs` + `D:\Projetos\2D\ItensColecionaveis\`):**
+  - 6 PNGs exportados via Inkscape CLI (`128×128`) e distribuídos na fase (`item_cartucho_municao`, `item_kit_medico`, `item_escudo_energia`, `item_nucleo_suprema`, `item_essencia_dragao`, `item_chip_dados`).
+- **Interface de Controles Mobile (`MobileInputBridge.cs` + `D:\Projetos\2D\MobileControlsUI\`):**
+  - 9 PNGs exportados em `192 DPI` (`ui_joy_base`, `ui_joy_knob`, `ui_btn_shoot`, `ui_btn_sword`, `ui_btn_jump`, `ui_btn_dash`, `ui_btn_cover`, `ui_btn_ultimate`, `ui_btn_pause`) integrados ao `SciFiHUD_Canvas` via `InputSystem`, funcionando em conjunto com teclado e Xbox.
 
 ### v13 — 2026-12-01
 - Implementação completa das 6 novas mecânicas táticas na Fase 1 (`Level_01_Lab.unity` via `Level01Builder.cs`):

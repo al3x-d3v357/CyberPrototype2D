@@ -1,0 +1,574 @@
+fileFormatVersion: 2
+guid: c17f951d787fbf24086c0ece37c40a4c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -426134558077644121
+    second: Dragao_Fogo_tex_0
+  - first:
+      213: 4738234466404403738
+    second: Dragao_Fogo_tex_1
+  - first:
+      213: 9089065117827610032
+    second: Dragao_Fogo_tex_2
+  - first:
+      213: 5373003928518977682
+    second: Dragao_Fogo_tex_3
+  - first:
+      213: 3381620549895808959
+    second: Dragao_Fogo_tex_4
+  - first:
+      213: -4962328742698241292
+    second: Dragao_Fogo_tex_5
+  - first:
+      213: -5251572427066502627
+    second: Dragao_Fogo_tex_6
+  - first:
+      213: 3071376467879006290
+    second: Dragao_Fogo_tex_7
+  - first:
+      213: 1556727364718685018
+    second: Dragao_Fogo_tex_8
+  - first:
+      213: 8864760182852130934
+    second: Dragao_Fogo_tex_9
+  - first:
+      213: 2093745957387425319
+    second: Dragao_Fogo_tex_10
+  - first:
+      213: 4604398040447368816
+    second: Dragao_Fogo_tex_11
+  - first:
+      213: -4140143399263883842
+    second: Dragao_Fogo_tex_12
+  - first:
+      213: 3032479351056741072
+    second: Dragao_Fogo_tex_13
+  - first:
+      213: -4966005537142519086
+    second: Dragao_Fogo_tex_14
+  - first:
+      213: -3255888794438226576
+    second: Dragao_Fogo_tex_15
+  - first:
+      213: -1932123212579662556
+    second: Dragao_Fogo_tex_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Dragao_Fogo_tex_0
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 1342
+        width: 589
+        height: 701
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a2934f80e0161af0800000000000000
+      internalID: -426134558077644121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dragao_Fogo_tex_1
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 1375
+        width: 866
+        height: 668
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1a0c88942791c140800000000000000
+      internalID: 4738234466404403738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dragao_Fogo_tex_2
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 1540
+        width: 508
+        height: 505
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b532889198d22e70800000000000000
+      internalID: 9089065117827610032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dragao_Fogo_tex_3
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 871
+        width: 783
+        height: 465
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 298e6280b9eb09a40800000000000000
+      internalID: 5373003928518977682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dragao_Fogo_tex_4
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 895
+        width: 487
+        height: 441
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb763b939fdedee20800000000000000
+      internalID: 3381620549895808959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dragao_Fogo_tex_5
+      rect:
+        serializedVersion: 2
+        x: 1285
+        y: 1014
+        width: 149
+        height: 324
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f2b2c0dc44422bb0800000000000000
+      internalID: -4962328742698241292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dragao_Fogo_tex_6
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 578
+        width: 696
+        height: 289
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d12177c93baae17b0800000000000000
+      internalID: -5251572427066502627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dragao_Fogo_tex_7
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 580
+        width: 181
+        height: 287
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2501c6bef98bf9a20800000000000000
+      internalID: 3071376467879006290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dragao_Fogo_tex_8
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 583
+        width: 343
+        height: 282
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5bef225a4b9a9510800000000000000
+      internalID: 1556727364718685018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dragao_Fogo_tex_9
+      rect:
+        serializedVersion: 2
+        x: 1231
+        y: 613
+        width: 289
+        height: 254
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6789de53b64f50b70800000000000000
+      internalID: 8864760182852130934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dragao_Fogo_tex_10
+      rect:
+        serializedVersion: 2
+        x: 1522
+        y: 615
+        width: 118
+        height: 252
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 726dcf7eada7e0d10800000000000000
+      internalID: 2093745957387425319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dragao_Fogo_tex_11
+      rect:
+        serializedVersion: 2
+        x: 1644
+        y: 622
+        width: 169
+        height: 243
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07ebe556f9b16ef30800000000000000
+      internalID: 4604398040447368816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dragao_Fogo_tex_12
+      rect:
+        serializedVersion: 2
+        x: 1794
+        y: 620
+        width: 136
+        height: 227
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebda2b783814b86c0800000000000000
+      internalID: -4140143399263883842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dragao_Fogo_tex_13
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 368
+        width: 140
+        height: 208
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d2b17c27e7851a20800000000000000
+      internalID: 3032479351056741072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dragao_Fogo_tex_14
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 406
+        width: 313
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2da4ff56644351bb0800000000000000
+      internalID: -4966005537142519086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dragao_Fogo_tex_15
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 472
+        width: 301
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07da5535462c0d2d0800000000000000
+      internalID: -3255888794438226576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dragao_Fogo_tex_16
+      rect:
+        serializedVersion: 2
+        x: 763
+        y: 474
+        width: 214
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42517ebcc28bf25e0800000000000000
+      internalID: -1932123212579662556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Dragao_Fogo_tex_0: -426134558077644121
+      Dragao_Fogo_tex_1: 4738234466404403738
+      Dragao_Fogo_tex_10: 2093745957387425319
+      Dragao_Fogo_tex_11: 4604398040447368816
+      Dragao_Fogo_tex_12: -4140143399263883842
+      Dragao_Fogo_tex_13: 3032479351056741072
+      Dragao_Fogo_tex_14: -4966005537142519086
+      Dragao_Fogo_tex_15: -3255888794438226576
+      Dragao_Fogo_tex_16: -1932123212579662556
+      Dragao_Fogo_tex_2: 9089065117827610032
+      Dragao_Fogo_tex_3: 5373003928518977682
+      Dragao_Fogo_tex_4: 3381620549895808959
+      Dragao_Fogo_tex_5: -4962328742698241292
+      Dragao_Fogo_tex_6: -5251572427066502627
+      Dragao_Fogo_tex_7: 3071376467879006290
+      Dragao_Fogo_tex_8: 1556727364718685018
+      Dragao_Fogo_tex_9: 8864760182852130934
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

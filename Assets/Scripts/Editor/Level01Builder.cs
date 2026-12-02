@@ -125,7 +125,7 @@ namespace CyberPrototype.Editor
             bossExitBarrier.transform.SetParent(interactablesRoot.transform, false);
 
             GameObject playerGo = null;
-            SmartEnemyAI2D bossAi = null;
+            FireDragonBossAI bossDragon = null;
             CheckpointTerminal zone3Checkpoint = null;
 
             // 3. Parse 68 x 10 Grid
@@ -209,21 +209,25 @@ namespace CyberPrototype.Editor
                             CreateEnemy(entitiesRoot.transform, $"Enemy_{x}_{y}", new Vector3(x + 0.5f, y, 0f), -1f, 50, noFriction, isBoss: false);
                             break;
                         case 'K':
-                            bossAi = CreateEnemy(entitiesRoot.transform, "Boss_AndroideElite", new Vector3(x + 0.5f, y, 0f), -1f, 60, noFriction, isBoss: true);
+                            bossDragon = CreateFireDragonBoss(entitiesRoot.transform, new Vector3(x + 0.5f, y + 2.8f, 0f));
                             break;
                     }
                 }
             }
 
-            // 3b. Moving Vertical Platforms & Ammo Cartridges (3 Tactical Zones)
+            // 3b. Moving Vertical Platforms & Collectible Items (3 Tactical Zones)
             CreateMovingPlatform(interactablesRoot.transform, "MovingPlatform_Zone1_Elevator", new Vector3(7.5f, 3.2f, 0f), 3, new Vector2(0f, 2.8f), 1.6f);
-            CreateCartridgePickup(interactablesRoot.transform, "AmmoPickup_Zone1", new Vector3(7.5f, 6.6f, 0f), 6);
+            CollectibleItem.Spawn(interactablesRoot.transform, "Item_Cartucho_Zone1", CollectibleType.Cartridge, new Vector3(7.5f, 6.6f, 0f), 6);
+            CollectibleItem.Spawn(interactablesRoot.transform, "Item_Chip_Zone1", CollectibleType.DataChip, new Vector3(13.5f, 3.0f, 0f), 1);
 
             CreateMovingPlatform(interactablesRoot.transform, "MovingPlatform_Zone2_PlasmaPit", new Vector3(20.0f, 3.0f, 0f), 3, new Vector2(0f, 2.2f), 2.0f);
+            CollectibleItem.Spawn(interactablesRoot.transform, "Item_KitMedico_Zone2", CollectibleType.MedKit, new Vector3(20.0f, 6.0f, 0f), 35);
 
             CreateMovingPlatform(interactablesRoot.transform, "MovingPlatform_Zone3_Alcove", new Vector3(36.5f, 5.4f, 0f), 2, new Vector2(0f, 1.8f), 1.8f);
-            CreateCartridgePickup(interactablesRoot.transform, "AmmoPickup_Zone3_A", new Vector3(35.8f, 7.8f, 0f), 6);
-            CreateCartridgePickup(interactablesRoot.transform, "AmmoPickup_Zone3_B", new Vector3(37.2f, 7.8f, 0f), 6);
+            CollectibleItem.Spawn(interactablesRoot.transform, "Item_Cartucho_Zone3_A", CollectibleType.Cartridge, new Vector3(35.8f, 7.8f, 0f), 6);
+            CollectibleItem.Spawn(interactablesRoot.transform, "Item_Cartucho_Zone3_B", CollectibleType.Cartridge, new Vector3(37.2f, 7.8f, 0f), 6);
+            CollectibleItem.Spawn(interactablesRoot.transform, "Item_Escudo_Zone3", CollectibleType.EnergyShield, new Vector3(44.0f, 3.0f, 0f), 1);
+            CollectibleItem.Spawn(interactablesRoot.transform, "Item_NucleoSuprema_Zone3", CollectibleType.UltimateCore, new Vector3(47.5f, 2.8f, 0f), 50);
 
             if (zone3Checkpoint != null) zone3Checkpoint.barrierToDisable = zone3Barrier;
 
@@ -242,10 +246,10 @@ namespace CyberPrototype.Editor
             if (camFollow != null && playerGo != null)
                 camFollow.target = playerGo.transform;
 
-            // 4. Sci-Fi HUD
+            // 4. Sci-Fi HUD + Mobile Controls
             var hudGo = new GameObject("SciFiHUD");
             var hud = hudGo.AddComponent<SciFiHUDController>();
-            hud.bossTarget = bossAi;
+            hud.bossDragonTarget = bossDragon;
 
             // 5. Boss Arena Trigger at X = 50
             var arenaTrigger = new GameObject("BossArenaTrigger");
@@ -256,7 +260,7 @@ namespace CyberPrototype.Editor
             var bossCtrl = arenaTrigger.AddComponent<BossArenaController>();
             bossCtrl.entranceBarrier = bossEntranceBarrier;
             bossCtrl.exitBarrier = bossExitBarrier;
-            bossCtrl.bossEnemy = bossAi;
+            bossCtrl.bossDragon = bossDragon;
             bossCtrl.bossHudPanel = hud.BossHudPanel;
             bossCtrl.cameraFollow = camFollow;
 
@@ -485,6 +489,27 @@ namespace CyberPrototype.Editor
             go.AddComponent<PlayerCoverSystem>();
             go.AddComponent<PlayerSwordCombat>();
             return go;
+        }
+
+        private static FireDragonBossAI CreateFireDragonBoss(Transform parent, Vector3 pos)
+        {
+            var go = new GameObject("Boss_DragaoFogo");
+            go.transform.SetParent(parent, false);
+            go.transform.position = pos;
+
+            var db = go.AddComponent<DragonBonesArmaturePlayer>();
+            db.resourceFolder = "DragonBones/Dragao_Fogo";
+            db.characterName = "Dragao_Fogo";
+            db.pixelsPerUnit = 380f;
+            db.sortingOrderBase = 70;
+            db.defaultAnimation = "idle_pairando";
+
+            var col = go.AddComponent<BoxCollider2D>();
+            col.isTrigger = true;
+            col.offset = new Vector2(0f, 0.2f);
+            col.size = new Vector2(2.6f, 2.0f);
+
+            return go.AddComponent<FireDragonBossAI>();
         }
 
         private static SmartEnemyAI2D CreateEnemy(Transform parent, string name, Vector3 pos, float facingX, int sortingBase, PhysicsMaterial2D mat, bool isBoss)

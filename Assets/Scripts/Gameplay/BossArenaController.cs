@@ -11,6 +11,7 @@ namespace CyberPrototype.Gameplay
 
         [Header("Entidades e HUD")]
         public SmartEnemyAI2D bossEnemy;
+        public FireDragonBossAI bossDragon;
         public GameObject bossHudPanel;
         public CameraFollow2D cameraFollow;
         public float arenaLockX = 58f;
@@ -28,6 +29,7 @@ namespace CyberPrototype.Gameplay
             if (exitBarrier != null) exitBarrier.SetActive(true);
             if (bossHudPanel != null) bossHudPanel.SetActive(false);
             if (bossEnemy != null) bossEnemy.OnDeath += NotifyBossDefeated;
+            if (bossDragon != null) bossDragon.OnDeath += NotifyBossDefeated;
         }
 
         private void OnTriggerEnter2D(Collider2D other)
@@ -38,6 +40,11 @@ namespace CyberPrototype.Gameplay
             if (entranceBarrier != null) entranceBarrier.SetActive(true);
             if (bossHudPanel != null) bossHudPanel.SetActive(true);
             if (bossEnemy != null) bossEnemy.gameObject.SetActive(true);
+            if (bossDragon != null)
+            {
+                bossDragon.gameObject.SetActive(true);
+                bossDragon.ActivateBoss();
+            }
             if (cameraFollow != null) cameraFollow.LockTo(arenaLockX, arenaLockY);
 
             onArenaLocked?.Invoke();

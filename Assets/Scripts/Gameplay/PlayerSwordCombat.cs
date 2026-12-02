@@ -44,6 +44,7 @@ namespace CyberPrototype.Gameplay
             var pad = Gamepad.current;
             if (pad != null && pad.buttonSouth.wasPressedThisFrame)
                 pressed = true;
+            if (MobileInputBridge.SwordDown) pressed = true;
 
             if (pressed && Time.time >= _nextAttackTime && (_cover == null || !_cover.IsInCover))
             {
@@ -81,14 +82,14 @@ namespace CyberPrototype.Gameplay
                     continue;
                 }
 
-                // 2. Deflexão de projéteis inimigos
+                // 2. Deflexão de projéteis inimigos e orbes do Dragão
                 if (canDeflectProjectiles)
                 {
                     var enemyProj = col.GetComponent<EnemyProjectile>();
-                    if (enemyProj != null)
-                    {
-                        enemyProj.Deflect(facing);
-                    }
+                    if (enemyProj != null) enemyProj.Deflect(facing);
+
+                    var dragonOrb = col.GetComponent<DragonOrbProjectile>();
+                    if (dragonOrb != null) dragonOrb.Deflect(facing);
                 }
             }
 

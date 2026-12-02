@@ -40,6 +40,8 @@ namespace CyberPrototype.Gameplay
         private bool _isActionLocked;
         private float _facing = 1f;
         private Vector3 _spawnPos;
+        private bool _hasEnergyShield;
+        private int _ultimateCharge;
 
         private void Awake()
         {
@@ -101,9 +103,25 @@ namespace CyberPrototype.Gameplay
             }
         }
 
+        public bool Heal(int amount)
+        {
+            if (IsDead || CurrentHp >= maxHp) return false;
+            CurrentHp = Mathf.Min(maxHp, CurrentHp + amount);
+            return true;
+        }
+
+        public void GrantEnergyShield() => _hasEnergyShield = true;
+
+        public void GrantUltimateCharge(int amount) => _ultimateCharge = Mathf.Min(100, _ultimateCharge + amount);
+
         public void TakeHit(int dmg, float attackerX = float.NaN)
         {
             if (IsDead) return;
+            if (_hasEnergyShield)
+            {
+                _hasEnergyShield = false;
+                return;
+            }
             if (!float.IsNaN(attackerX) && _cover != null && _cover.TryBlockIncomingDamage(dmg, attackerX))
             {
                 return;
@@ -290,6 +308,12 @@ namespace CyberPrototype.Gameplay
             var mouse = Mouse.current;
             if (mouse != null && mouse.leftButton.wasPressedThisFrame)
                 pressShoot = true;
+
+            if (Mathf.Abs(MobileInputBridge.MoveX) > Mathf.Abs(moveX))
+                moveX = MobileInputBridge.MoveX;
+            if (MobileInputBridge.ShootDown) pressShoot = true;
+            if (MobileInputBridge.JumpDown) pressJump = true;
+            if (MobileInputBridge.DashDown) holdRun = true;
         }
 
         private void PerformMeleeHit()

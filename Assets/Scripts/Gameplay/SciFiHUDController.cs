@@ -6,6 +6,7 @@ namespace CyberPrototype.Gameplay
     public class SciFiHUDController : MonoBehaviour
     {
         public SmartEnemyAI2D bossTarget;
+        public FireDragonBossAI bossDragonTarget;
         public GameObject BossHudPanel { get; private set; }
 
         private CyberPlayerController _player;
@@ -75,6 +76,9 @@ namespace CyberPrototype.Gameplay
             CreateBarStack(bossPanel.transform, "BossHP", "boss_hp",
                 new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-326f, -66f), new Vector2(360f, 44f),
                 Image.OriginHorizontal.Right, out _bossHpFill, out _bossHpDamage);
+
+            // Mobile Touch Controls Hub
+            canvasGo.AddComponent<MobileInputBridge>();
         }
 
         private void Update()
@@ -90,25 +94,32 @@ namespace CyberPrototype.Gameplay
                 if (_playerAmmoFill != null) _playerAmmoFill.fillAmount = ammoRatio;
             }
 
-            // Track explicit bossTarget or closest alive enemy for top-right target bar
-            SmartEnemyAI2D target = bossTarget;
-            if (target == null)
+            float bossRatio = 0f;
+            if (bossDragonTarget != null && !bossDragonTarget.IsDead)
             {
-                var enemies = FindObjectsByType<SmartEnemyAI2D>(FindObjectsSortMode.None);
-                float bestDist = float.MaxValue;
-                foreach (var e in enemies)
+                bossRatio = Mathf.Clamp01((float)bossDragonTarget.CurrentHealth / Mathf.Max(1, bossDragonTarget.maxHealth));
+            }
+            else
+            {
+                // Track explicit bossTarget or closest alive enemy for top-right target bar
+                SmartEnemyAI2D target = bossTarget;
+                if (target == null)
                 {
-                    if (e.IsDead) continue;
-                    float d = _player != null ? Mathf.Abs(e.transform.position.x - _player.transform.position.x) : 0f;
-                    if (d < bestDist)
+                    var enemies = FindObjectsByType<SmartEnemyAI2D>(FindObjectsSortMode.None);
+                    float bestDist = float.MaxValue;
+                    foreach (var e in enemies)
                     {
-                        bestDist = d;
-                        target = e;
+                        if (e.IsDead) continue;
+                        float d = _player != null ? Mathf.Abs(e.transform.position.x - _player.transform.position.x) : 0f;
+                        if (d < bestDist)
+                        {
+                            bestDist = d;
+                            target = e;
+                        }
                     }
                 }
+                bossRatio = target != null ? Mathf.Clamp01((float)target.CurrentHp / Mathf.Max(1, target.maxHealth)) : 0f;
             }
-
-            float bossRatio = target != null ? Mathf.Clamp01((float)target.CurrentHp / Mathf.Max(1, target.maxHealth)) : 0f;
             if (bossRatio > _lastBossRatio + 0.05f && _bossHpDamage != null)
                 _bossHpDamage.fillAmount = bossRatio; // new target
             _lastBossRatio = bossRatio;

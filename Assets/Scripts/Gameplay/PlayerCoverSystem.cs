@@ -43,6 +43,7 @@ namespace CyberPrototype.Gameplay
                 if (pad.leftStick.y.ReadValue() < -0.55f || pad.dpad.down.isPressed)
                     wantsCover = true;
             }
+            if (MobileInputBridge.CoverHeld) wantsCover = true;
 
             if (wantsCover && _nearbyCrate != null)
             {

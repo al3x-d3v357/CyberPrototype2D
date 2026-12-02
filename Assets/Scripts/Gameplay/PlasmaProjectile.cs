@@ -27,6 +27,14 @@ namespace CyberPrototype.Gameplay
 
         private void OnTriggerEnter2D(Collider2D other)
         {
+            var dragon = other.GetComponentInParent<FireDragonBossAI>();
+            if (dragon != null && !dragon.IsDead)
+            {
+                dragon.TakeDamage(damage);
+                Destroy(gameObject);
+                return;
+            }
+
             var smart = other.GetComponentInParent<SmartEnemyAI2D>();
             if (smart != null && !smart.IsDead)
             {
